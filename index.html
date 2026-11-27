@@ -171,7 +171,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261106">
+  <link rel="stylesheet" href="css/style.css?v=20261127">
 </head>
 <body>
 
@@ -186,6 +186,7 @@
       <a href="/business/">BUSINESS</a>
       <a href="/members/">MEMBERS</a>
       <a href="/partner/">PARTNER</a>
+      <a href="/news/">NEWS</a>
       <a href="/contact/" class="nav-contact">CONTACT</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false">
@@ -308,10 +309,52 @@
       </div>
     </section>
 
+    <!-- ======= NEWS（最新3件。tools/build.cjs が content/news/ から自動生成） ======= -->
+    <!-- NEWS:START -->
+    <!-- 自動生成（tools/build.cjs）：最新3件。原稿は content/news/*.md -->
+    <section class="section section--ink news-home" id="news">
+      <div class="section-head mono" data-reveal>
+        <span>(002) NEWS</span><span class="rule"></span><span>お知らせ</span>
+      </div>
+      <div class="news-home-grid" data-reveal>
+        <div class="news-home-head">
+          <h2 class="news-home-title">NEWS</h2>
+          <a class="news-home-all mono" href="/news/">VIEW ALL <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="news-list news-list--home">
+          <li class="news-item" data-category="info">
+            <a href="/news/20261127-news-open/">
+              <time class="news-date" datetime="2026-11-27">2026.11.27</time>
+              <span class="news-cat news-cat--info">お知らせ</span>
+              <span class="news-item-title">公式サイトに<wbr>NEWSページを<wbr>開設しました</span>
+              <span class="news-item-go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="news-item" data-category="info">
+            <a href="/news/20261031-instagram-open/">
+              <time class="news-date" datetime="2026-10-31">2026.10.31</time>
+              <span class="news-cat news-cat--info">お知らせ</span>
+              <span class="news-item-title">LosToros Track Team 公式Instagramを<wbr>開設しました</span>
+              <span class="news-item-go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="news-item" data-category="info">
+            <a href="/news/20260803-website-open/">
+              <time class="news-date" datetime="2026-08-03">2026.08.03</time>
+              <span class="news-cat news-cat--info">お知らせ</span>
+              <span class="news-item-title">公式サイトを<wbr>公開しました</span>
+              <span class="news-item-go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- NEWS:END -->
+
     <!-- ======= 各ページへの入口 ======= -->
     <section class="section section--ink" id="explore">
       <div class="section-head mono" data-reveal>
-        <span>(002) EXPLORE</span><span class="rule"></span><span>LosTorosを<wbr>知る</span>
+        <span>(003) EXPLORE</span><span class="rule"></span><span>LosTorosを<wbr>知る</span>
       </div>
       <nav class="explore" aria-label="ページ一覧">
         <a class="explore-card" href="/about/" data-reveal>
@@ -348,45 +391,48 @@
     <!-- ======= パートナー（詳しくは /partner/） ======= -->
     <section class="section section--paper" id="partners">
       <div class="section-head mono" data-reveal>
-        <span>(003) PARTNERS</span><span class="rule"></span><span>パートナー</span>
+        <span>(004) PARTNERS</span><span class="rule"></span><span>パートナー</span>
       </div>
       <!-- パートナーロゴは明るい地に枠線なしで置き、ロゴ本来の色をそのまま見せる -->
+      <!-- PARTNERS:START reveal -->
+      <!-- 自動生成（tools/build.cjs）。ロゴの追加・変更は content/partners.json で行う。このHTMLを直接書き換えない -->
       <div class="pt-partners" data-reveal>
         <p class="pt-h mono">OUR PARTNERS</p>
         <!-- パートナー企業へのリンクには rel="sponsored" を付ける（協賛関係のリンクとしてGoogleに正しく伝えるため） -->
         <ul class="pt-logos">
           <li>
             <a href="https://freeziasports.com/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-freezia.png" alt="FreeZia Sports" width="600" height="479" loading="lazy">
+              <img src="/assets/partner-freezia.png" alt="FreeZia Sports" width="600" height="479" loading="lazy">
             </a>
           </li>
           <li>
             <a href="https://www.4assist.co.jp/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-4assist.png" alt="株式会社フォーアシスト" width="358" height="273" loading="lazy">
+              <img src="/assets/partner-4assist.png" alt="株式会社フォーアシスト" width="358" height="273" loading="lazy">
             </a>
           </li>
           <li>
             <a href="https://okigai.jp/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-okigai.png" alt="OKIGAI" width="600" height="550" loading="lazy">
+              <img src="/assets/partner-okigai.png" alt="OKIGAI" width="600" height="550" loading="lazy">
             </a>
           </li>
           <li>
             <a href="https://authense-js.jp/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-authense.svg" alt="Authense司法書士法人" width="303" height="131" loading="lazy">
+              <img src="/assets/partner-authense.svg" alt="Authense司法書士法人" width="303" height="131" loading="lazy">
             </a>
           </li>
           <li>
             <a href="https://www.nbca.or.jp/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-nbca.png" alt="一般社団法人 日本ビジネスコンディショニング協会（NBCA）" width="797" height="285" loading="lazy">
+              <img src="/assets/partner-nbca.png" alt="一般社団法人 日本ビジネスコンディショニング協会（NBCA）" width="797" height="285" loading="lazy">
             </a>
           </li>
           <li>
             <a href="https://shop.basefood.co.jp/" target="_blank" rel="sponsored noopener">
-              <img src="assets/partner-basefood.png" alt="BASE FOOD（ベースフード）" width="1000" height="360" loading="lazy">
+              <img src="/assets/partner-basefood.png" alt="BASE FOOD（ベースフード）" width="1000" height="360" loading="lazy">
             </a>
           </li>
         </ul>
       </div>
+      <!-- PARTNERS:END -->
 
       <!-- ⑥ FOUNDING PARTNER -->
       <div class="pt-founding" data-reveal>
@@ -414,7 +460,7 @@
       </picture>
 
       <div class="section-head mono" data-reveal>
-        <span>(004) CONTACT</span><span class="rule"></span><span>お問い<wbr>合わせ</span>
+        <span>(005) CONTACT</span><span class="rule"></span><span>お問い<wbr>合わせ</span>
       </div>
 
       <div class="contact-body">
@@ -438,7 +484,7 @@
     </p>
     <div class="footer-bottom mono keep-case">
       <span>&copy; 2026 合同会社LosToros</span>
-      <span class="footer-links"><a href="/about/">ABOUT</a><a href="/business/">BUSINESS</a><a href="/members/">MEMBERS</a><a href="/partner/">PARTNER</a><a href="/supporter/">Business Supporter</a><a href="/contact/">お問い<wbr>合わせ</a><a href="/privacy/">プライバシーポリシー</a></span>
+      <span class="footer-links"><a href="/about/">ABOUT</a><a href="/business/">BUSINESS</a><a href="/members/">MEMBERS</a><a href="/partner/">PARTNER</a><a href="/news/">NEWS</a><a href="/supporter/">Business Supporter</a><a href="/contact/">お問い<wbr>合わせ</a><a href="/privacy/">プライバシーポリシー</a></span>
       <span>LosToros Track Team</span>
     </div>
   </footer>
@@ -450,6 +496,6 @@
   <div class="grain" aria-hidden="true"></div>
 
   <script src="js/analytics.js?v=20261023-ga"></script>
-  <script src="js/main.js?v=20261023"></script>
+  <script src="js/main.js?v=20261127"></script>
 </body>
 </html>

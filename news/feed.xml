@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 自動生成（tools/build.cjs）。原稿は content/news/*.md -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NEWS｜合同会社LosToros（ロストロス）</title>
+    <link>https://lostoros.net/news/</link>
+    <atom:link href="https://lostoros.net/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>LosToros Track Teamの大会出場・活動報告、パートナー企業との取り組み、プレスリリース、メディア掲載情報</description>
+    <language>ja</language>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>公式サイトにNEWSページを開設しました</title>
+      <link>https://lostoros.net/news/20261127-news-open/</link>
+      <guid isPermaLink="true">https://lostoros.net/news/20261127-news-open/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0900</pubDate>
+      <category>お知らせ</category>
+      <description>公式サイトにNEWSページを開設しました。今後はこのページで、次のような情報をお知らせしてまいります。取材・メディア関係の方は、お問い合わせフォームよりご連絡ください。</description>
+    </item>
+    <item>
+      <title>LosToros Track Team 公式Instagramを開設しました</title>
+      <link>https://lostoros.net/news/20261031-instagram-open/</link>
+      <guid isPermaLink="true">https://lostoros.net/news/20261031-instagram-open/</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0900</pubDate>
+      <category>お知らせ</category>
+      <description>LosToros Track Teamの公式Instagramを開設しました。チームの活動を発信してまいります。ぜひフォローをお願いいたします。</description>
+    </item>
+    <item>
+      <title>公式サイトを公開しました</title>
+      <link>https://lostoros.net/news/20260803-website-open/</link>
+      <guid isPermaLink="true">https://lostoros.net/news/20260803-website-open/</guid>
+      <pubDate>Mon, 03 Aug 2026 00:00:00 +0900</pubDate>
+      <category>お知らせ</category>
+      <description>合同会社LosToros（ロストロス）の公式サイトを公開しました。LosToros Track Teamの活動や創業メンバー、企業の皆さまとのパートナーシップについてご紹介しています。</description>
+    </item>
+  </channel>
+</rss>

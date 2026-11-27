@@ -1,7 +1,7 @@
 # CLAUDE.md — 合同会社LosToros コーポレートサイト
 
 新しいセッションで前提説明なしに作業を再開するための引き継ぎ書。
-最終更新: 2026-11-06
+最終更新: 2026-11-27
 
 **まず「作業開始時に必ず最新へ同期する」を読むこと。**
 このリポジトリは Claude Code・Codex・手作業が交代で触るため、
@@ -135,6 +135,7 @@ about/index.html              私たちについて＋理念
 business/index.html           5つの事業
 members/index.html            創業メンバー
 partner/index.html            パートナーシップ
+news/                         NEWS（一覧・各記事・RSS）。**すべて自動生成**（tools/build.cjs）。直接書き換えない
 contact/index.html            お問い合わせフォーム（サイトで唯一のフォーム）
 supporter/index.html          Business Supporter専用ページ（営業先に送る用・専用OGPあり）
 privacy/index.html            プライバシーポリシー
@@ -147,7 +148,14 @@ robots.txt                    AI検索クローラー（GPTBot/ClaudeBot等）�
 sitemap.xml                   検索エンジン向け
 favicon.ico                   ルート必須（Googleが最初に見に来る）
 render.yaml                   Render Blueprint（static site + web service）
+tools/build.cjs               自動生成部分をまとめて更新する入口（パートナーロゴ・NEWS・<wbr>）。後述
+tools/partners.cjs            content/partners.json → OUR PARTNERS（3ページ）
+tools/news.cjs                content/news/*.md → /news/・記事ページ・トップのNEWS・RSS・sitemap
 tools/wbr.cjs                 日本語の文節ごとに <wbr> を入れる作業用スクリプト（表示には不要。後述）
+tools/lib.cjs                 上の3つの共通部品
+content/
+  partners.json               パートナーロゴの一覧（社名・区分・ロゴ・URL）。**ロゴの追加はここ**
+  news/*.md                   NEWSの原稿（1記事1ファイル）。_template.md はひな形（公開されない）
 
 assets/
   hero-video.mp4              ヒーロー全面背景・PC用（1440x2560・24秒・無音・5.1MB）
@@ -174,6 +182,7 @@ assets/
                               元データは協会提供のJPG（889×341）。SVGやAI形式を受け取れたら差し替えるとなお良い
   partner-basefood.png        パートナー企業ロゴ（BASE FOOD・2026-11-06掲載）。BASE UP SPORTS PROJECT事務局から受領。
                               透過PNG 2000×720 を 1000×360 に縮小（色・形は変更なし）
+  news/                       NEWS記事の写真・PDF
 
 server/index.js               Express。POST /api/contact と GET /healthz
 docs/
@@ -181,7 +190,8 @@ docs/
   design-analysis.md          参考サイトのデザイン分解メモ
   publishing-guide.md         GitHub Pages公開手順
   render-guide.md             Render設定・メール送信・ドメイン移行手順
-  supporter-onboarding.md     加入企業が入ったときの対応とロゴ掲載手順
+  supporter-onboarding.md     加入企業が入ったときの対応とロゴ掲載手順（区分ごとの掲載。2026-11-27改訂）
+  news-guide.md               NEWSの運用手順（池田さんの依頼方法・作業者の手順・原稿の書き方）
   changes/                    大きな変更ごとの記録
 .claude/skills/reference-build/  「参照→分解→実装」フローのSkill
 ```
@@ -192,7 +202,7 @@ docs/
 
 | URL | 内容 |
 |---|---|
-| `/` | トップ。ヒーロー（全面動画＋加入CTA）→ マーキー → チームの短い紹介 → (001) BUSINESS SUPPORTER（Square決済）→ (002) EXPLORE（4ページへの入口カード）→ (003) PARTNERS（ロゴ・FOUNDING PARTNER）→ (004) CONTACT（写真の帯）→ フッター |
+| `/` | トップ。ヒーロー（全面動画＋加入CTA）→ マーキー → チームの短い紹介 → (001) BUSINESS SUPPORTER（Square決済）→ (002) NEWS（最新3件・自動生成）→ (003) EXPLORE（4ページへの入口カード）→ (004) PARTNERS（ロゴ・FOUNDING PARTNER）→ (005) CONTACT（写真の帯）→ フッター |
 | `/about/` | (001) ABOUT（会社概要の表を含む）→ (002) PHILOSOPHY |
 | `/business/` | (001) BUSINESS（5事業） |
 | `/members/` | (001) MEMBERS（千田さん・池田さん） |
@@ -200,22 +210,53 @@ docs/
 | `/contact/` | お問い合わせフォームのみ。**サイトで唯一のフォーム** |
 | `/supporter/` | Business Supporter専用ページ。ヒーロー → (001) PLAN（特典・流れ・Square決済）→ (002) ATHLETES → (003) PARTNERS。**営業先にはこのURLを送る**（価格入りのシェアカードが出る） |
 | `/privacy/` | プライバシーポリシー。フッターとお問い合わせフォームからリンク |
+| `/news/` | NEWS一覧（年ごと・カテゴリで絞り込み）。**自動生成**（2026-11-27〜） |
+| `/news/<原稿名>/` | NEWS記事ページ。**自動生成**。原稿は `content/news/<原稿名>.md` |
 
 - about / business / members / partner の末尾には共通の帯（`.page-end`）がある：
   「REACH OUT」＋赤い「お問い合わせはこちら →」（`/contact/#contact-form`）＋ほかの3ページへのカード
 - **ヘッダーのメニューとフッターのリンクは、8ページそれぞれのHTMLに書かれている**（共通部品の仕組みはない）。
-  メニュー名やリンク先を変えるときは**8ファイルすべて**を直す。現在のページには `aria-current="page"` を付ける
+  メニュー名やリンク先を変えるときは**8ファイルすべて**を直す。現在のページには `aria-current="page"` を付ける。
+  メニューは ABOUT / 年額5万円で参画 / BUSINESS / MEMBERS / PARTNER / **NEWS** / CONTACT（NEWSは2026-11-27追加）。
+  **NEWSのページ（一覧・記事）は `about/index.html` のヘッダー・フッターを写して作るので、8ページを直したあと `node tools/build.cjs` を実行する**
 - 事業ごとの「相談する」ボタンは `/contact/?type=種別#contact-form` へ移動し、
   `js/main.js` が `type` を読んで種別を選ぶ。**種別の文言と `data-inquiry` は完全一致させる**
 - 旧URL（`/#about` `/#philosophy` `/#business` `/#members` `/#partner` `/#contact` `/#contact-form`）は
   `index.html` の `<head>` 内のスクリプトで新しいページへ転送している。送付済みのリンクのため残すこと
 - **日本語の文章には文節ごとに `<wbr>`（ここで改行してよい目印）が入っている**（2026-11-01〜）。
   CSSの `word-break: keep-all` と組み合わせ、スマホで「る。」のように1〜2文字だけ改行されるのを防ぐ。
-  **文章を書き換えたら `npm install --no-save budoux && node tools/wbr.cjs` を実行**（何度実行しても同じ結果）。
+  **文章を書き換えたら `npm install --no-save budoux@0.8.4 && node tools/wbr.cjs` を実行**（何度実行しても同じ結果。
+  `node tools/build.cjs` も最後に同じ処理をする）。**BudouX は 0.8.4 に固定**：最新版（0.10系）だと既存の全ページの改行位置が変わる。
   実行し忘れても壊れはせず、その文章が普通の折り返しになるだけ。`<wbr>` は画面にも検索にも影響しない
 - 下層ページの見出しは最初の1つが `<h1>`（各ページh1は1つだけ）。画像・CSS・JSのパスは `/` から始まる絶対パス
 
-### 最新変更：パートナーロゴにBASE FOODを追加（Claude Code・2026-11-06）
+### 最新変更：NEWSの新設とパートナーロゴの区分分け（Claude Code・2026-11-27）
+
+池田さんの依頼で2つを実施。詳細は [変更記録](docs/changes/2026-11-27-news-and-partner-tiers.md)。
+
+- **NEWS（お知らせ・プレスリリース）**：`/news/` 一覧・記事ページ・トップの (002) NEWS（最新3件）・RSS・sitemap を
+  **`content/news/*.md` の原稿から `node tools/build.cjs` で自動生成**。カテゴリは プレスリリース / お知らせ / 大会・活動 / メディア掲載。
+  運用手順は [docs/news-guide.md](docs/news-guide.md)。最初の3記事（サイト公開・Instagram開設・NEWS開設）は**池田さんの内容確認待ち**
+- **パートナーロゴの区分分け**：営業資料 v4.2 のプラン（Founding / Official / Activation / Team / Business Supporter）ごとに
+  見出しを付け、上位ほど大きく並べる（鹿島アントラーズのパートナー一覧を参考）。ロゴは **`content/partners.json`** に書けば
+  3ページがそろう。**0社の区分は出さない**ので、上位プランのロゴが届くまで見た目は今のまま。
+  現在の6社は区分未確定のため仮の区分 `partner`（**上位のロゴを載せる前に6社の区分を池田さんに確認**）。
+  手順は [docs/supporter-onboarding.md](docs/supporter-onboarding.md)
+- 全8ページのメニュー・フッターに NEWS を追加。CSS/JSの版は `?v=20261127`
+
+### 自動生成の仕組み（2026-11-27〜）
+
+```bash
+npm install --no-save budoux@0.8.4   # 初回（またはコンテナ再起動後）だけ
+node tools/build.cjs                 # パートナーロゴ・NEWS・<wbr> をまとめて更新（何度実行しても同じ結果）
+```
+
+- 生成される場所：`news/` 一式、`index.html`・`partner/index.html`・`supporter/index.html` の `<!-- PARTNERS:START -->`〜`END`、
+  `index.html`・`sitemap.xml` の `<!-- NEWS:START -->`〜`END`。**これらは直接書き換えない**（次の実行で上書きされる）
+- サイトは引き続き素のHTML。生成したHTMLをコミットして公開する（GitHub Pages側でビルドはしない）
+- 書き方の間違いはファイル名と理由を表示して止まる。⚠ の警告は止まらないが確認する
+
+### 以前の変更：パートナーロゴにBASE FOODを追加（Claude Code・2026-11-06）
 
 池田さんの依頼で BASE FOOD（ベースフード）を OUR PARTNERS に追加（6社目・同格）。
 リンク先と社名表記は先方（BASE UP SPORTS PROJECT事務局）の指定どおり。
@@ -351,8 +392,10 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - OUR PARTNERS のロゴは **FreeZia Sports・株式会社フォーアシスト・OKIGAI・Authense司法書士法人・
   一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD** の6社
   （同格・PCは横1列に6社、タブレットは3×2、スマホは2×3）。
-  パートナーを足すときは `.pt-logos` の `<ul>` に `<li>` を足す（トップ・`/partner/`・`/supporter/` の3か所）。
-  **社数が変わったら `css/style.css` 末尾の列数（6・3）も見直す**（1社だけ次の段に取り残されないように）
+  **2026-11-27から、ロゴは `content/partners.json` に書いて `node tools/build.cjs` を実行する**（3ページが自動でそろう）。
+  6社は仮の区分 `partner`。`partner` だけのあいだは従来どおりのHTML（`.pt-logos`）が出るので、
+  **`partner` の社数が変わったら `css/style.css` の「パートナー6社」の列数（6・3）も見直す**。
+  他の区分が1社でも入ると区分ごとの表示（`.pt-tier` / `.pt-grid`）に切り替わる
 - 各ロゴは先方サイトへのリンク（新しいタブ・`rel="sponsored noopener"`）。
   FreeZia Sports → https://freeziasports.com/ ／ フォーアシスト → https://www.4assist.co.jp/ ／
   OKIGAI → https://okigai.jp/ ／ Authense司法書士法人 → https://authense-js.jp/ ／
@@ -361,10 +404,12 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
   周囲に「t」の幅ぶんの余白（SVGに含めてある）、縦横比の変更・回転・影・色の変更・暗い背景は禁止。
   そのためロゴのリンクに触れたときは**薄くせず少し浮かせるだけ**にしている（全社共通）
   **協賛関係のリンクには `rel="sponsored"` を必ず付ける**（付けないとGoogleのガイドライン違反とみなされる恐れ）
-- 年額5万円の Business Supporter 加入企業を載せる枠（BUSINESS SUPPORTERS・一段小さい表示）は
-  現在**設置していない**。加入企業が出たら `docs/supporter-onboarding.md` の手順で作る
-- **各パートナープランの名称・金額・内容は未受領**。憶測で書かず
-  「企業ごとに設計します」に留めている
+- **区分（2026-11-27〜）**：`founding`（Founding Partner・500万円〜・最大3社）/ `official`（Official Partner・300万円）/
+  `activation`（Activation Partner・100万円）/ `team`（Team Partner・30万円）/ `partner`（仮：現在の6社）/
+  `supporter`（Business Supporter・5万円。ロゴなし・社名のみも可）。上から順に、上位ほど大きく表示。
+  founding / official は `/partner/` で紹介文（`description`）も出せる。**0社の区分は表示しない**
+- **各パートナープランの名称・金額・内容は営業資料 v4.2（2026-11-27受領）にある**。ただしサイトの PARTNERSHIP PLAN は
+  引き続き「企業ごとに設計します」のまま（料金は商談で見せる方針・決定事項7）。区分名はロゴの見出しにだけ使う
 
 ---
 
@@ -582,8 +627,10 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 
 ## 未対応のTODO
 
-- [ ] **パートナープランの詳細**（Business Supporter 以外の名称・金額・内容）が未受領。
-      受領したら PARTNERSHIP PLAN に反映する
+- [x] ~~**パートナープランの詳細**~~ → 営業資料 v4.2 で受領（2026-11-27）。ロゴの区分分けに反映。
+      PARTNERSHIP PLAN の本文に金額を載せるかは未定（現状は載せない方針）
+- [ ] **現在のパートナー6社の区分**（Team Partner / Business Supporter など）を池田さんに確認。
+      上位プランのロゴを載せる前に `content/partners.json` の `tier` を書き換える
 - [x] ~~**Googleアナリティクスの測定ID**~~ → 設定済み（2026-09-28）
 - [x] ~~**GAでキーイベントを指定**~~ → `begin_checkout` と `generate_lead` を登録済み（2026-09-28・池田さん作業）。
       作成方法は「コードを使用して作成」、デフォルト値は「設定しない」（サイト側が金額を送るため）。
@@ -599,8 +646,8 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - [x] ~~**Business Supporter専用ページ**~~ → `/supporter/` に掲載（2026-09-28）
 - [ ] **BUSINESSの「BRAND PARTNERSHIP」とPARTNERの「WHY」「EXAMPLES」の内容が重複**。
       統合すればさらに短くなるが、修正案PDFで承認された文面を削ることになるため池田さんの判断待ち
-- [ ] **活動報告（NEWS）**。大会出場報告だけでも「動いているチーム」だと伝わり、検索評価にも効く。
-      内容（記事）が揃うまで枠は作らない（空の枠は逆効果）
+- [x] ~~**活動報告（NEWS）**~~ → `/news/` を新設（2026-11-27）。最初の3記事は池田さんの確認待ち。
+      **公開後に Search Console で sitemap.xml の再送信を池田さんに依頼**。大会出場の予定・結果を中心に月1〜2本が目安
 - [x] ~~**決済・振込フロー**~~ → **Square決済に決定**（2026-09-21）。振込運用は廃止
 - [x] ~~**ページが長い**~~ → 複数ページ化で解消（2026-10-23。トップのスマホ 16,120px → 6,133px）。
       BUSINESSとPARTNERの内容重複（上記）は別ページに分かれたので、統合の必要性は下がった

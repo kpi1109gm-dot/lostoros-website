@@ -1,0 +1,49 @@
+{
+  "_説明": [
+    "OUR PARTNERS（トップ・/partner/・/supporter/）に並ぶロゴの一覧。ここを書き換えて `node tools/build.cjs` を実行すると3ページが揃って更新される。",
+    "tier（区分）は上から founding / official / activation / team / partner / supporter の順に表示される。同じ区分の中ではこの一覧の順に並ぶ。",
+    "founding = Founding Partner（500万円〜・最大3社） / official = Official Partner（300万円） / activation = Activation Partner（100万円） / team = Team Partner（30万円） / supporter = Business Supporter（5万円）",
+    "partner = 2026-11-27 時点で掲載中の6社を入れている仮の区分。上位プランのロゴを載せるときに、6社それぞれの区分を確定して書き換える。",
+    "logo はロゴ画像（assets/partner-会社名.png など。透過PNGかSVGが望ましい）。supporter だけは logo を省略でき、その場合は社名の文字だけで載る。",
+    "url は先方サイト（リンクには自動で rel=\"sponsored\" が付く）。description（紹介文）は founding / official だけ /partner/ に表示される。",
+    "手順の詳細は docs/supporter-onboarding.md"
+  ],
+  "partners": [
+    {
+      "name": "FreeZia Sports",
+      "tier": "partner",
+      "logo": "/assets/partner-freezia.png",
+      "url": "https://freeziasports.com/"
+    },
+    {
+      "name": "株式会社フォーアシスト",
+      "tier": "partner",
+      "logo": "/assets/partner-4assist.png",
+      "url": "https://www.4assist.co.jp/"
+    },
+    {
+      "name": "OKIGAI",
+      "tier": "partner",
+      "logo": "/assets/partner-okigai.png",
+      "url": "https://okigai.jp/"
+    },
+    {
+      "name": "Authense司法書士法人",
+      "tier": "partner",
+      "logo": "/assets/partner-authense.svg",
+      "url": "https://authense-js.jp/"
+    },
+    {
+      "name": "一般社団法人 日本ビジネスコンディショニング協会（NBCA）",
+      "tier": "partner",
+      "logo": "/assets/partner-nbca.png",
+      "url": "https://www.nbca.or.jp/"
+    },
+    {
+      "name": "BASE FOOD（ベースフード）",
+      "tier": "partner",
+      "logo": "/assets/partner-basefood.png",
+      "url": "https://shop.basefood.co.jp/"
+    }
+  ]
+}

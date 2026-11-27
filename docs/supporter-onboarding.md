@@ -1,16 +1,17 @@
-# Business Supporter 加入時の対応手順
+# パートナー・Business Supporter 加入時の対応とロゴ掲載手順
 
-作成: 2026-09-28
+作成: 2026-09-28 ／ 更新: 2026-11-27（区分ごとのロゴ掲載に対応。掲載方法を全面的に書き換え）
 
-Business Supporter の特典に「公式サイトへのロゴ掲載」がある。
-1社目の加入時に慌てないよう、受付からサイト掲載までの流れをまとめる。
+どのプランにも「公式サイトへのロゴ掲載」がある（営業資料 v4.2）。
+加入時に慌てないよう、受付からサイト掲載までの流れをまとめる。
 
 ## 全体の流れ
 
-1. **Squareから入金通知が届く**（会社名・ご担当者名・電話・メールはSquare側に記録される）
+1. **Squareから入金通知が届く**（Business Supporter の場合。会社名・ご担当者名・電話・メールはSquare側に記録される。
+   それ以外のプランは契約締結）
 2. **担当からお礼と今後のご案内を送る**（サイトには「お支払い後、担当よりご連絡いたします」と記載済み）
 3. **ロゴデータと掲載の可否を確認する**（下記）
-4. **サイトに掲載する**（下記のHTMLを追加してpush）
+4. **サイトに掲載する**（下記の手順。`content/partners.json` に足して `node tools/build.cjs`）
 5. **掲載したことを先方に連絡する**
 
 ## ロゴを受け取るときに確認すること
@@ -27,34 +28,77 @@ Business Supporter の特典に「公式サイトへのロゴ掲載」がある�
 - 「スポンサー呼称権」の具体的な使い方の案内（例：「LosToros Track Team オフィシャルサポーター」と名乗ってよい、など）
 - 解約された場合にロゴをいつ外すか
 
-## サイトへの掲載方法（技術メモ）
+## サイトへの掲載方法（2026-11-27〜）
 
-`index.html` の OUR PARTNERS（`.pt-partners`）の中、`</ul>` の直後に以下を追加する。
-パートナー企業より一段小さく表示されるスタイル（`.pt-supporters` / `.pt-logos--sm`）は用意済み。
-**加入企業が0社のあいだは追加しない**（空の枠はパートナー不在の印象を与えるため）。
+ロゴは **`content/partners.json` の1か所に書くだけ**で、トップ・`/partner/`・`/supporter/` の
+3ページの OUR PARTNERS がそろって更新される（以前のように3ファイルへHTMLを足す必要はない）。
 
-> 2026-10-12に株式会社フォーアシストを一度この枠で掲載したが、FreeZia Sports と同格の
-> パートナーだと確認できたため OUR PARTNERS 側へ移した。**この枠は現在ない。**
-> 掲載前に「Business Supporter（年額プラン）か、パートナーか」を必ず確認すること。
+### 区分（プラン）と表示
 
-```html
-<div class="pt-supporters">
-  <p class="pt-h mono">BUSINESS SUPPORTERS</p>
-  <ul class="pt-logos pt-logos--sm">
-    <li><img src="assets/supporter-会社名.png" alt="会社名" width="横幅" height="高さ" loading="lazy"></li>
-  </ul>
-</div>
-```
+上の区分ほどロゴが大きく、1行の社数が少なくなる（鹿島アントラーズのパートナー一覧を参考にした並べ方）。
+**掲載企業が0社の区分は表示されない**（空き枠は並べない方針）。
 
-`/supporter/index.html` の OUR PARTNERS にも同じものを追加する（画像パスは `/assets/...` にする）。
+| `tier` に書く値 | プラン（営業資料 v4.2） | サイトでの表示（PC） |
+|---|---|---|
+| `founding` | Founding Partner（500万円〜/年・最大3社） | 最上位。1行3社・最大の大きさ。/partner/ では紹介文つき |
+| `official` | Official Partner（300万円/年） | 1行3社・大。/partner/ では紹介文つき（資料の「上位掲載＋解説文」） |
+| `activation` | Activation Partner（100万円/年） | 1行4社・大ロゴ |
+| `team` | Team Partner（30万円/年） | 1行5社・中ロゴ |
+| `partner` | （仮の区分）2026-11-27 時点で掲載中の6社 | 下記「現在の6社について」 |
+| `supporter` | Business Supporter（5万円/年） | 1行8社・小ロゴ。ロゴなし・社名の文字だけでも載せられる（資料の「テキスト / 小ロゴ」） |
+
+スマホでは founding・official・activation が1行2社、team・partner が3社、supporter が4社になる。
+区分の見出しは「赤い縦線＋英語名＋日本語名」。金額はサイトに出さない（料金は商談で見せる方針・CLAUDE.md の決定事項7）。
+
+### 手順
+
+1. ロゴ画像を `assets/partner-会社名.png`（英数字）として置く
+   - 背景が透明なPNG、またはSVGが望ましい。外周の透明な余白は切り詰める
+   - **ロゴの色・形は変えない**。ブランド規定（色・余白・背景）があれば従う
+2. `content/partners.json` の `"partners"` に1社分を足す（同じ区分の中では、書いた順に並ぶ）
+
+   ```json
+   {
+     "name": "株式会社〇〇",
+     "tier": "official",
+     "logo": "/assets/partner-xxxx.png",
+     "url": "https://example.co.jp/",
+     "description": "（founding / official のみ。/partner/ に出す紹介文。100字程度）"
+   }
+   ```
+
+   - `name`：社名（画像の代替テキストにもなる。先方指定の表記にする）
+   - `url`：先方サイト。リンクには自動で `rel="sponsored noopener"` が付く（付けないとGoogleのガイドライン違反とみなされる恐れ）。リンク不要なら行ごと消す
+   - Business Supporter でロゴなしの場合は `logo` の行を消す（社名の文字だけで載る）
+   - JSONは**項目の間のカンマ**を忘れると止まる。止まったときは表示されるメッセージを見る
+3. 実行する
+
+   ```bash
+   npm install --no-save budoux@0.8.4   # 初回（またはコンテナ再起動後）だけ
+   node tools/build.cjs
+   ```
+
+   画像の縦横サイズは自動で読み取ってHTMLに書かれる。
+4. トップ・`/partner/`・`/supporter/` を PC とスマホ幅で確認して公開する
+5. 先方に掲載を連絡する。あわせて NEWS にプレスリリースを出すとよい（`docs/news-guide.md`）
+
+### 現在の6社について（最初の上位プランのロゴを載せる前に決める）
+
+FreeZia Sports・フォーアシスト・OKIGAI・Authense司法書士法人・NBCA・BASE FOOD の6社は、
+どのプランにあたるかが未確定のため、仮の区分 `partner` に入れている。
+
+- **`partner` の6社だけのあいだは、2026-11-06 までと同じ見た目**（区分の見出しなし・PCは横1列に6社）
+- 他の区分のロゴを1社でも足すと区分ごとの表示に切り替わり、6社は「PARTNERS」という段に並ぶ。
+  このとき `node tools/build.cjs` が「区分を確定してください」と警告する
+- **池田さんに6社それぞれの区分（team / supporter など）を確認し、`tier` を書き換える**
+
+### Founding Partner が決まったら
+
+- 「FOUNDING PARTNER 募集中」の黒い帯（トップ・`/partner/`・`/supporter/` の `.pt-founding`）は手書きのまま。
+  **3社がそろったら募集の帯を外す**（最大3社のため）
 
 ### 注意点
 
-- 画像は `assets/supporter-会社名.png` として保存し、余白を切り詰めてから置く
-  （FreeZia Sports のロゴも同様に余白を切り詰めて600px幅に縮小している）
-- **会社サイトへリンクする場合は `rel="sponsored"` を付ける**。
-  お金を受け取って貼るリンクにこれを付けないと、Googleのガイドライン違反とみなされる恐れがある
-  ```html
-  <li><a href="https://example.co.jp/" rel="sponsored noopener" target="_blank"><img ...></a></li>
-  ```
 - 構造化データ（`index.html` 冒頭の JSON-LD）には加入企業を追加しなくてよい
+- ロゴに触れたときは「少し浮かせる」だけで、色や濃さは変えない（Authense のガイドラインに合わせた全社共通の扱い）
+- 生成部分（`<!-- PARTNERS:START -->`〜`<!-- PARTNERS:END -->`）のHTMLは直接書き換えない（次の実行で上書きされる）

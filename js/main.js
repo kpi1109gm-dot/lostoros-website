@@ -296,3 +296,46 @@
   new MutationObserver(update).observe(nav, { attributes: true, attributeFilter: ['class'] });
   narrow.addEventListener('change', update);
 })();
+
+// NEWS一覧（/news/）：カテゴリで絞り込む（2026-11-27）。
+// ボタンは /news/?category=press のような普通のリンクなので、JSが動かない環境では全件が表示される。
+// 該当する記事がない年の見出しは隠す
+(function () {
+  'use strict';
+  var filter = document.querySelector('.news-filter');
+  if (!filter) return;
+  var links = filter.querySelectorAll('a[data-category]');
+
+  function apply(cat) {
+    if (!filter.querySelector('a[data-category="' + cat + '"]')) cat = 'all';
+    links.forEach(function (a) {
+      var on = a.getAttribute('data-category') === cat;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.news-year').forEach(function (year) {
+      var shown = 0;
+      year.querySelectorAll('.news-item').forEach(function (li) {
+        var match = cat === 'all' || li.getAttribute('data-category') === cat;
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      year.hidden = shown === 0;
+    });
+  }
+
+  var m = /[?&]category=([a-z]+)/.exec(location.search);
+  apply(m ? m[1] : 'all');
+
+  filter.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-category]');
+    if (!a) return;
+    e.preventDefault();
+    var cat = a.getAttribute('data-category');
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', cat === 'all' ? '/news/' : '/news/?category=' + cat);
+    }
+    apply(cat);
+  });
+})();
