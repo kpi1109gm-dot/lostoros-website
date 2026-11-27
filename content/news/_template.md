@@ -49,3 +49,5 @@ draft: true
 ![写真の説明](/assets/news/20261201-sample.jpg "写真の下に出す説明（省略可）")
 
 [プレスリリース（PDF）](/assets/news/20261201-press.pdf)
+
+→ [〇〇株式会社のウェブサイト](https://example.co.jp/)

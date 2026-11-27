@@ -118,6 +118,7 @@ function loadPosts() {
 //   [リンクの文字](https://...)  ※外部サイトは新しいタブで開く。PDFには「PDF」の印が付く
 //   https://... と書いたURLは自動でリンクになる
 //   ![画像の説明](/assets/news/xxx.jpg "画像の下に出す説明（省略可）")  ※1行に画像だけ
+//   → [ボタンの文字](https://...)  ※1行にこれだけ書くとボタンになる（Instagramや大会結果ページへの案内など）
 //   | 表 | の | 形 |  （1行目が見出し、2行目に |---|---| ）
 //   ---  区切り線
 //   < で始まる行（HTML）はそのまま出す（動画の埋め込みなど）
@@ -140,15 +141,23 @@ function checkLocal(href, where) {
   if (!exists) warnings.push(`${where}: リンク先 ${href} がサイト内に見つかりません`);
 }
 
-function linkTag(href, label, where) {
+function linkTag(href, label, where, cls) {
   href = normalizePath(href);
   checkLocal(href, where);
   const external = /^https?:\/\//.test(href) && !href.startsWith(SITE);
   const pdf = /\.pdf($|[?#])/i.test(href);
   const attrs = [`href="${esc(href)}"`];
   if (external || pdf) attrs.push('target="_blank"', 'rel="noopener"');
-  if (pdf) attrs.push('class="is-pdf"');
+  const classes = [cls, pdf && !cls ? 'is-pdf' : ''].filter(Boolean).join(' ');
+  if (classes) attrs.push(`class="${classes}"`);
   return `<a ${attrs.join(' ')}>${label}</a>`;
+}
+
+// 「→ [文字](URL)」の行はボタンにする。外部サイトは ↗、サイト内は → を添える
+function buttonTag(label, href, where) {
+  const external = /^https?:\/\//.test(href) && !href.startsWith(SITE);
+  const arrow = external ? '↗' : '→';
+  return `<p class="news-cta">${linkTag(href, `${inline(label, where)} <span aria-hidden="true">${arrow}</span>`, where, 'btn-outline')}</p>`;
 }
 
 function imgTag(src, alt, where) {
@@ -181,6 +190,7 @@ const RE = {
   heading: /^(#{1,4})\s+(.+?)\s*#*\s*$/,
   hr: /^\s*(-{3,}|\*{3,}|_{3,})\s*$/,
   image: /^\s*!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)\s*$/,
+  button: /^\s*(?:→|->)\s*\[([^\]]+)\]\(\s*([^)\s]+)\s*\)\s*$/,
   quote: /^\s*>\s?/,
   ul: /^\s*(?:[-*]\s+|・\s*)/,
   ol: /^\s*\d+[.)]\s+/,
@@ -190,7 +200,7 @@ const RE = {
 };
 
 function isBlockStart(line, next) {
-  return RE.heading.test(line) || RE.hr.test(line) || RE.image.test(line) || RE.quote.test(line) ||
+  return RE.heading.test(line) || RE.hr.test(line) || RE.image.test(line) || RE.button.test(line) || RE.quote.test(line) ||
     RE.ul.test(line) || RE.ol.test(line) || RE.html.test(line) || (RE.table.test(line) && RE.tableSep.test(next || ''));
 }
 
@@ -220,6 +230,9 @@ function markdown(src, where) {
     } else if ((m = line.match(RE.image))) {
       const cap = m[3] ? `<figcaption>${inline(m[3], where)}</figcaption>` : '';
       out.push(`<figure class="news-figure">${imgTag(m[2], m[1], where)}${cap}</figure>`);
+      i++;
+    } else if ((m = line.match(RE.button))) {
+      out.push(buttonTag(m[1], m[2], where));
       i++;
     } else if (RE.quote.test(line)) {
       const block = [];
@@ -257,7 +270,7 @@ function markdown(src, where) {
 // 一覧・検索結果・SNSに出す短い説明（原稿に summary がないとき、本文の最初の段落から作る）。
 // 見出し・箇条書き・表・画像・HTMLは飛ばし、段落の文だけを最大110字でつなぐ
 function summarize(body) {
-  const skip = /^(<|#|>|[-*]\s|・|\d+[.)]\s|\||!\[|-{3,}|\*{3,})/;
+  const skip = /^(<|#|>|[-*]\s|・|\d+[.)]\s|\||!\[|-{3,}|\*{3,}|→|->)/;
   const plain = t => t
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -386,8 +399,6 @@ function tail(s) {
   ${s.footer}
 
   ${s.sticky}
-
-  <div class="grain" aria-hidden="true"></div>
 
   ${s.scripts}
 </body>

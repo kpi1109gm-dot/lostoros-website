@@ -217,7 +217,9 @@ docs/
   「REACH OUT」＋赤い「お問い合わせはこちら →」（`/contact/#contact-form`）＋ほかの3ページへのカード
 - **ヘッダーのメニューとフッターのリンクは、8ページそれぞれのHTMLに書かれている**（共通部品の仕組みはない）。
   メニュー名やリンク先を変えるときは**8ファイルすべて**を直す。現在のページには `aria-current="page"` を付ける。
-  メニューは ABOUT / 年額5万円で参画 / BUSINESS / MEMBERS / PARTNER / **NEWS** / CONTACT（NEWSは2026-11-27追加）。
+  メニューは ABOUT / 年額5万円で参画 / BUSINESS / MEMBERS / PARTNER / **NEWS** / CONTACT / **Instagramのアイコン**
+  （NEWSとInstagramは2026-11-27追加。Instagramは新しいタブで開く。PCはアイコンだけ、スマホのメニューは「Instagram」の文字つき）。
+  フッターのリンクの最後にも Instagram がある。
   **NEWSのページ（一覧・記事）は `about/index.html` のヘッダー・フッターを写して作るので、8ページを直したあと `node tools/build.cjs` を実行する**
 - 事業ごとの「相談する」ボタンは `/contact/?type=種別#contact-form` へ移動し、
   `js/main.js` が `type` を読んで種別を選ぶ。**種別の文言と `data-inquiry` は完全一致させる**
@@ -230,13 +232,28 @@ docs/
   実行し忘れても壊れはせず、その文章が普通の折り返しになるだけ。`<wbr>` は画面にも検索にも影響しない
 - 下層ページの見出しは最初の1つが `<h1>`（各ページh1は1つだけ）。画像・CSS・JSのパスは `/` から始まる絶対パス
 
-### 最新変更：NEWSの新設とパートナーロゴの区分分け（Claude Code・2026-11-27）
+### 最新変更：スクロールのカクつき改善・Instagramへのリンク（Claude Code・2026-11-27）
+
+池田さんの「じゃっかんスクロールがカクつく」「インスタに飛べるようにもして」を受けて実施。
+詳細は [変更記録](docs/changes/2026-11-27-scroll-and-instagram.md)。
+
+- **カクつきの原因は以前からあった2つ**（11/6時点のサイトでも同じだった）：画面全体に重ねていた粒子の層（`.grain`。
+  `position: fixed` ＋ `mix-blend-mode: soft-light`）と、ヒーロー動画への CSS `filter`。
+  粒子は**画面の色を最大3/255しか変えていなかった**（目では見分けられない）ため削除。
+  動画の filter は外し、`brightness(.92)` の分だけ暗幕を濃くした（見た目の差は平均1/255）。
+  PCのスクロールで描画が間に合わないコマが 14〜16回 → 1〜2回
+- **Instagram**：全ページのヘッダー（PCはアイコン、スマホのメニューはアイコン＋文字）とフッターにリンクを追加。
+  NEWS の Instagram 開設記事は**開設日 2026-11-01**（池田さん確認）に直し、URL も `/news/20261101-instagram-open/` に変更
+- NEWS の原稿で `→ [文字](URL)` と1行に書くとボタンになる書き方を追加（docs/news-guide.md）
+- CSS/JSの版は `?v=20261127b`
+
+### 以前の変更：NEWSの新設とパートナーロゴの区分分け（Claude Code・2026-11-27）
 
 池田さんの依頼で2つを実施。詳細は [変更記録](docs/changes/2026-11-27-news-and-partner-tiers.md)。
 
 - **NEWS（お知らせ・プレスリリース）**：`/news/` 一覧・記事ページ・トップの (002) NEWS（最新3件）・RSS・sitemap を
   **`content/news/*.md` の原稿から `node tools/build.cjs` で自動生成**。カテゴリは プレスリリース / お知らせ / 大会・活動 / メディア掲載。
-  運用手順は [docs/news-guide.md](docs/news-guide.md)。最初の3記事（サイト公開・Instagram開設・NEWS開設）は**池田さんの内容確認待ち**
+  運用手順は [docs/news-guide.md](docs/news-guide.md)。最初の3記事はサイト公開（8/3）・Instagram開設（11/1）・NEWS開設（11/27）
 - **パートナーロゴの区分分け**：営業資料 v4.2 のプラン（Founding / Official / Activation / Team / Business Supporter）ごとに
   見出しを付け、上位ほど大きく並べる（鹿島アントラーズのパートナー一覧を参考）。ロゴは **`content/partners.json`** に書けば
   3ページがそろう。**0社の区分は出さない**。
@@ -531,6 +548,9 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
   これをしないと、グリッドの中で `<source>` が1マスを占有し、写真が隣の列にずれる
 - **英語見出しの `<br class="pc">` の前には半角スペースを入れる**。スマホではbrが消えて
   「BRANDPARTNERSHIP」のように単語がつながる
+- **画面に固定した全面の層に `mix-blend-mode` を付けない／再生中の動画に CSS `filter` をかけない**。
+  スクロールのたびに画面全体の描き直しが起きてカクつく（2026-11-27に粒子の層と動画の filter を外して解消）。
+  ヘッダーの `mix-blend-mode: difference` は計測で影響が小さかったため残している
 
 ### 3. Wixの DNS設定は「@」が使えない
 
@@ -567,8 +587,9 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 
 - 元素材は4K・24fps・被写界深度が浅い（背景がボケた柔らかい絵）ため、
   高いCRFでも破綻しない。次回も等倍比較で確認してから決めること
-- **CSSで `filter: grayscale(1)` をかけているので、エンコード時点でモノクロ化している**
-  （`format=gray`）。カラーで使いたくなったら元素材から作り直す
+- **エンコード時点でモノクロ化している**（`format=gray`）。カラーで使いたくなったら元素材から作り直す。
+  以前は CSS でも `filter: grayscale(1) contrast(1.06) brightness(.92)` をかけていたが、
+  スクロールがカクつく原因になるため2026-11-27に外し、明るさの分は暗幕（`.hero-video::after`）で補っている
 - **素材は 18.28秒からロゴのアウトロ（黒背景＋闘牛マーク・約5.7秒）が始まる。
   ループ背景では24秒に1回、全体の約24%が黒画面になる。**
   一度これを避けて18.28秒でカットしたが、比較ページで見比べた結果
@@ -657,7 +678,8 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - [x] ~~**SNSプロフィールへのURL記載（創業者2名分）**~~ → **完了**（2026-08-17）。
       池田さん = Instagram / X / LinkedIn、千田さん = Instagram / LinkedIn を
       それぞれ Person の `sameAs` に追加済み。両者のプロフィール側にもURL記載済み
-- [x] ~~**会社の公式SNSアカウント**~~ → Instagram `lostoros_trackteam` を開設（2026-10-31）。
+- [x] ~~**会社の公式SNSアカウント**~~ → Instagram `lostoros_trackteam` を開設（**開設日は2026-11-01**・池田さん確認）。
+      2026-11-27から全ページのヘッダー・フッターにリンクあり。
       Organization（`#organization`）と SportsTeam（`#team`）の `sameAs` に追加済み。
       プロフィールのリンク欄に `https://lostoros.net` と `/contact/` を設定。
       ほかのSNSを開設したら同じ2か所の `sameAs` に足す
