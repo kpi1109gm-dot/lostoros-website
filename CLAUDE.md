@@ -239,9 +239,10 @@ docs/
   運用手順は [docs/news-guide.md](docs/news-guide.md)。最初の3記事（サイト公開・Instagram開設・NEWS開設）は**池田さんの内容確認待ち**
 - **パートナーロゴの区分分け**：営業資料 v4.2 のプラン（Founding / Official / Activation / Team / Business Supporter）ごとに
   見出しを付け、上位ほど大きく並べる（鹿島アントラーズのパートナー一覧を参考）。ロゴは **`content/partners.json`** に書けば
-  3ページがそろう。**0社の区分は出さない**ので、上位プランのロゴが届くまで見た目は今のまま。
-  現在の6社は区分未確定のため仮の区分 `partner`（**上位のロゴを載せる前に6社の区分を池田さんに確認**）。
+  3ページがそろう。**0社の区分は出さない**。
+  **掲載中の6社はすべて Business Supporter**（同日 池田さん確認）。「BUSINESS SUPPORTER」の段に並ぶ（PC1行6社）。
   手順は [docs/supporter-onboarding.md](docs/supporter-onboarding.md)
+- **同日中に本番へ反映済み**（公開ブランチへ push）
 - 全8ページのメニュー・フッターに NEWS を追加。CSS/JSの版は `?v=20261127`
 
 ### 自動生成の仕組み（2026-11-27〜）
@@ -390,12 +391,11 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - **Business Supporter の案内に「商談不要」「商談なし」の表現は使わない**（2026-10-23 池田さん指示）。
   言い換えは「オンラインでお申し込みいただけます」。シェア画像の文言も同じ
 - OUR PARTNERS のロゴは **FreeZia Sports・株式会社フォーアシスト・OKIGAI・Authense司法書士法人・
-  一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD** の6社
-  （同格・PCは横1列に6社、タブレットは3×2、スマホは2×3）。
+  一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD** の6社で、**全社 Business Supporter**
+  （2026-11-27 池田さん確認）。「BUSINESS SUPPORTER」の段に、PCは1行6社・タブレットは4社・スマホは3社で並ぶ。
   **2026-11-27から、ロゴは `content/partners.json` に書いて `node tools/build.cjs` を実行する**（3ページが自動でそろう）。
-  6社は仮の区分 `partner`。`partner` だけのあいだは従来どおりのHTML（`.pt-logos`）が出るので、
-  **`partner` の社数が変わったら `css/style.css` の「パートナー6社」の列数（6・3）も見直す**。
-  他の区分が1社でも入ると区分ごとの表示（`.pt-tier` / `.pt-grid`）に切り替わる
+  区分ごとの1行の社数とロゴの高さは `css/style.css` の「パートナーの区分」（`.pt-grid--区分名`）で決めている。
+  以前の区分なしの並べ方（`.pt-logos`）は廃止した
 - 各ロゴは先方サイトへのリンク（新しいタブ・`rel="sponsored noopener"`）。
   FreeZia Sports → https://freeziasports.com/ ／ フォーアシスト → https://www.4assist.co.jp/ ／
   OKIGAI → https://okigai.jp/ ／ Authense司法書士法人 → https://authense-js.jp/ ／
@@ -405,7 +405,7 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
   そのためロゴのリンクに触れたときは**薄くせず少し浮かせるだけ**にしている（全社共通）
   **協賛関係のリンクには `rel="sponsored"` を必ず付ける**（付けないとGoogleのガイドライン違反とみなされる恐れ）
 - **区分（2026-11-27〜）**：`founding`（Founding Partner・500万円〜・最大3社）/ `official`（Official Partner・300万円）/
-  `activation`（Activation Partner・100万円）/ `team`（Team Partner・30万円）/ `partner`（仮：現在の6社）/
+  `activation`（Activation Partner・100万円）/ `team`（Team Partner・30万円）/
   `supporter`（Business Supporter・5万円。ロゴなし・社名のみも可）。上から順に、上位ほど大きく表示。
   founding / official は `/partner/` で紹介文（`description`）も出せる。**0社の区分は表示しない**
 - **各パートナープランの名称・金額・内容は営業資料 v4.2（2026-11-27受領）にある**。ただしサイトの PARTNERSHIP PLAN は
@@ -629,8 +629,7 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 
 - [x] ~~**パートナープランの詳細**~~ → 営業資料 v4.2 で受領（2026-11-27）。ロゴの区分分けに反映。
       PARTNERSHIP PLAN の本文に金額を載せるかは未定（現状は載せない方針）
-- [ ] **現在のパートナー6社の区分**（Team Partner / Business Supporter など）を池田さんに確認。
-      上位プランのロゴを載せる前に `content/partners.json` の `tier` を書き換える
+- [x] ~~**現在のパートナー6社の区分**~~ → 全社 Business Supporter と確認（2026-11-27）。`supporter` に設定済み
 - [x] ~~**Googleアナリティクスの測定ID**~~ → 設定済み（2026-09-28）
 - [x] ~~**GAでキーイベントを指定**~~ → `begin_checkout` と `generate_lead` を登録済み（2026-09-28・池田さん作業）。
       作成方法は「コードを使用して作成」、デフォルト値は「設定しない」（サイト側が金額を送るため）。

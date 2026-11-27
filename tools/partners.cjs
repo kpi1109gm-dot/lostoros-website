@@ -9,11 +9,9 @@
 //   official   OFFICIAL PARTNER    300万円/年。上位・大きく、紹介文つき
 //   activation ACTIVATION PARTNER  100万円/年。大ロゴ
 //   team       TEAM PARTNER        30万円/年。中ロゴ
-//   partner    PARTNERS            2026-11-27 時点で掲載中の6社（区分が未確定のため仮の段）
 //   supporter  BUSINESS SUPPORTER  5万円/年。小ロゴ、またはロゴなしで社名のみ
 //
 // ・社数が0の区分は表示しない（空き枠は並べない方針）
-// ・partner だけしかないときは、従来どおりの見た目（区分の見出しなし・6社が1列）で出す
 // ・紹介文（description）は /partner/ だけに出す（トップと /supporter/ はロゴのみ）
 const { esc, imageSize, replaceBlock, read, write } = require('./lib.cjs');
 
@@ -22,7 +20,6 @@ const TIERS = [
   { key: 'official', en: 'OFFICIAL PARTNER', jp: 'オフィシャルパートナー' },
   { key: 'activation', en: 'ACTIVATION PARTNER', jp: 'アクティベーションパートナー' },
   { key: 'team', en: 'TEAM PARTNER', jp: 'チームパートナー' },
-  { key: 'partner', en: 'PARTNERS', jp: 'パートナー' },
   { key: 'supporter', en: 'BUSINESS SUPPORTER', jp: 'ビジネスサポーター' },
 ];
 const WITH_DESCRIPTION = ['founding', 'official'];
@@ -45,10 +42,6 @@ function load() {
     if (p.url && !/^https?:\/\//.test(p.url)) throw new Error(`${where}: "url" は https:// から始めてください`);
     if (p.description && !WITH_DESCRIPTION.includes(p.tier)) warnings.push(`${where}: 紹介文（description）は founding / official の区分でだけ表示されます`);
   });
-  const used = new Set(list.map(p => p.tier));
-  if (used.has('partner') && used.size > 1) {
-    warnings.push('区分 partner（仮の段）が他の区分と一緒に表示されています。現在の6社の区分を確定して、tier を書き換えてください');
-  }
   return { list, warnings };
 }
 
@@ -64,23 +57,6 @@ function link(p, inner, cls) {
 
 const NOTE = '<!-- 自動生成（tools/build.cjs）。ロゴの追加・変更は content/partners.json で行う。このHTMLを直接書き換えない -->';
 const SPONSORED_NOTE = '<!-- パートナー企業へのリンクには rel="sponsored" を付ける（協賛関係のリンクとしてGoogleに正しく伝えるため） -->';
-
-// 掲載中の6社だけのとき：2026-11-06 までと同じHTML（見た目を変えない）
-function renderSingle(items, reveal) {
-  const lis = items.map(p => p.url
-    ? `    <li>\n      <a href="${esc(p.url)}" target="_blank" rel="sponsored noopener">\n        ${img(p)}\n      </a>\n    </li>`
-    : `    <li>\n      ${img(p)}\n    </li>`).join('\n');
-  return [
-    NOTE,
-    `<div class="pt-partners"${reveal ? ' data-reveal' : ''}>`,
-    '  <p class="pt-h mono">OUR PARTNERS</p>',
-    `  ${SPONSORED_NOTE}`,
-    '  <ul class="pt-logos">',
-    lis,
-    '  </ul>',
-    '</div>',
-  ].join('\n');
-}
 
 // 区分ごとに見出しを付けて並べる
 function renderTiered(groups, { reveal, full }) {
@@ -125,7 +101,6 @@ function render(list, options) {
   const groups = TIERS.map(tier => ({ tier, items: list.filter(p => p.tier === tier.key) }))
     .filter(g => g.items.length);
   if (!groups.length) return `${NOTE}\n<!-- 掲載中のパートナーなし -->`;
-  if (groups.length === 1 && groups[0].tier.key === 'partner') return renderSingle(groups[0].items, reveal);
   return renderTiered(groups, { reveal, full });
 }
 

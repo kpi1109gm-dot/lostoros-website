@@ -174,41 +174,20 @@
       <!-- パートナーロゴは明るい地に枠線なしで置き、ロゴ本来の色をそのまま見せる -->
       <!-- PARTNERS:START reveal full -->
       <!-- 自動生成（tools/build.cjs）。ロゴの追加・変更は content/partners.json で行う。このHTMLを直接書き換えない -->
-      <div class="pt-partners" data-reveal>
+      <div class="pt-partners pt-partners--tiered" data-reveal>
         <p class="pt-h mono">OUR PARTNERS</p>
         <!-- パートナー企業へのリンクには rel="sponsored" を付ける（協賛関係のリンクとしてGoogleに正しく伝えるため） -->
-        <ul class="pt-logos">
-          <li>
-            <a href="https://freeziasports.com/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-freezia.png" alt="FreeZia Sports" width="600" height="479" loading="lazy">
-            </a>
-          </li>
-          <li>
-            <a href="https://www.4assist.co.jp/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-4assist.png" alt="株式会社フォーアシスト" width="358" height="273" loading="lazy">
-            </a>
-          </li>
-          <li>
-            <a href="https://okigai.jp/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-okigai.png" alt="OKIGAI" width="600" height="550" loading="lazy">
-            </a>
-          </li>
-          <li>
-            <a href="https://authense-js.jp/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-authense.svg" alt="Authense司法書士法人" width="303" height="131" loading="lazy">
-            </a>
-          </li>
-          <li>
-            <a href="https://www.nbca.or.jp/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-nbca.png" alt="一般社団法人 日本ビジネスコンディショニング協会（NBCA）" width="797" height="285" loading="lazy">
-            </a>
-          </li>
-          <li>
-            <a href="https://shop.basefood.co.jp/" target="_blank" rel="sponsored noopener">
-              <img src="/assets/partner-basefood.png" alt="BASE FOOD（ベースフード）" width="1000" height="360" loading="lazy">
-            </a>
-          </li>
-        </ul>
+        <div class="pt-tier pt-tier--supporter">
+          <h3 class="pt-tier-h"><span class="pt-tier-en">BUSINESS SUPPORTER</span><span class="pt-tier-jp">ビジネスサポーター</span></h3>
+          <ul class="pt-grid pt-grid--supporter">
+            <li><a class="pt-logo" href="https://freeziasports.com/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-freezia.png" alt="FreeZia Sports" width="600" height="479" loading="lazy"></a></li>
+            <li><a class="pt-logo" href="https://www.4assist.co.jp/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-4assist.png" alt="株式会社フォーアシスト" width="358" height="273" loading="lazy"></a></li>
+            <li><a class="pt-logo" href="https://okigai.jp/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-okigai.png" alt="OKIGAI" width="600" height="550" loading="lazy"></a></li>
+            <li><a class="pt-logo" href="https://authense-js.jp/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-authense.svg" alt="Authense司法書士法人" width="303" height="131" loading="lazy"></a></li>
+            <li><a class="pt-logo" href="https://www.nbca.or.jp/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-nbca.png" alt="一般社団法人 日本ビジネスコンディショニング協会（NBCA）" width="797" height="285" loading="lazy"></a></li>
+            <li><a class="pt-logo" href="https://shop.basefood.co.jp/" target="_blank" rel="sponsored noopener"><img src="/assets/partner-basefood.png" alt="BASE FOOD（ベースフード）" width="1000" height="360" loading="lazy"></a></li>
+          </ul>
+        </div>
       </div>
       <!-- PARTNERS:END -->
 

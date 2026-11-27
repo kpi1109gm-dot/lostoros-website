@@ -44,10 +44,9 @@
 | `official` | Official Partner（300万円/年） | 1行3社・大。/partner/ では紹介文つき（資料の「上位掲載＋解説文」） |
 | `activation` | Activation Partner（100万円/年） | 1行4社・大ロゴ |
 | `team` | Team Partner（30万円/年） | 1行5社・中ロゴ |
-| `partner` | （仮の区分）2026-11-27 時点で掲載中の6社 | 下記「現在の6社について」 |
-| `supporter` | Business Supporter（5万円/年） | 1行8社・小ロゴ。ロゴなし・社名の文字だけでも載せられる（資料の「テキスト / 小ロゴ」） |
+| `supporter` | Business Supporter（5万円/年） | 1行6社・小ロゴ。ロゴなし・社名の文字だけでも載せられる（資料の「テキスト / 小ロゴ」） |
 
-スマホでは founding・official・activation が1行2社、team・partner が3社、supporter が4社になる。
+スマホでは founding・official・activation が1行2社、team・supporter が3社になる（タブレットの supporter は4社）。
 区分の見出しは「赤い縦線＋英語名＋日本語名」。金額はサイトに出さない（料金は商談で見せる方針・CLAUDE.md の決定事項7）。
 
 ### 手順
@@ -82,15 +81,10 @@
 4. トップ・`/partner/`・`/supporter/` を PC とスマホ幅で確認して公開する
 5. 先方に掲載を連絡する。あわせて NEWS にプレスリリースを出すとよい（`docs/news-guide.md`）
 
-### 現在の6社について（最初の上位プランのロゴを載せる前に決める）
+### 現在の掲載企業
 
 FreeZia Sports・フォーアシスト・OKIGAI・Authense司法書士法人・NBCA・BASE FOOD の6社は、
-どのプランにあたるかが未確定のため、仮の区分 `partner` に入れている。
-
-- **`partner` の6社だけのあいだは、2026-11-06 までと同じ見た目**（区分の見出しなし・PCは横1列に6社）
-- 他の区分のロゴを1社でも足すと区分ごとの表示に切り替わり、6社は「PARTNERS」という段に並ぶ。
-  このとき `node tools/build.cjs` が「区分を確定してください」と警告する
-- **池田さんに6社それぞれの区分（team / supporter など）を確認し、`tier` を書き換える**
+**すべて Business Supporter**（2026-11-27 池田さん確認）。`content/partners.json` で `supporter` にしてある。
 
 ### Founding Partner が決まったら
 

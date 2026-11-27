@@ -113,3 +113,18 @@
 1. 最初の3記事の内容と日付（特に Instagram の開設日、NEWS開設の日付）
 2. 現在の6社それぞれの区分（Team Partner / Business Supporter など）。上位プランのロゴを載せる前に必要
 3. 公開後、Search Console で sitemap.xml を再送信してもらう
+
+---
+
+## 追記：6社を Business Supporter に確定し、本番へ反映（同日・Claude Code）
+
+池田さんから「6社は全て Business Supporter」との回答と、本番反映の指示を受けた。
+
+- `content/partners.json` の6社の区分を `supporter` に変更。トップ・`/partner/`・`/supporter/` の OUR PARTNERS は
+  「BUSINESS SUPPORTER」の見出しの下に6社が並ぶ形になった（**ロゴは以前より小さくなる**。上位プランが入ったときに
+  序列が崩れないよう、最初から Business Supporter の大きさにした）
+- Business Supporter の段の並びを、6社がちょうど収まるよう調整：PC 1行6社（ロゴの高さ最大64px）／
+  タブレット 1行4社（56px）／スマホ 1行3社（46px）
+- 仮の区分 `partner` と、2026-11-06 までの区分なしの並べ方（`.pt-logos` のCSS）は不要になったため削除
+- 1440 / 1024 / 768 / 390 / 320px で表示を確認（横スクロールなし）
+- 公開ブランチ `claude/lostoros-corporate-site-dzn7az` へ push して本番反映
