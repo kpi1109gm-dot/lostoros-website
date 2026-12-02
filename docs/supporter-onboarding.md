@@ -44,7 +44,7 @@
 | `official` | Official Partner（300万円/年） | 1行3社・大。/partner/ では紹介文つき（資料の「上位掲載＋解説文」） |
 | `activation` | Activation Partner（100万円/年） | 1行4社・大ロゴ |
 | `team` | Team Partner（30万円/年） | 1行5社・中ロゴ |
-| `supporter` | Business Supporter（5万円/年） | 1行6社・小ロゴ。ロゴなし・社名の文字だけでも載せられる（資料の「テキスト / 小ロゴ」） |
+| `supporter` | Business Supporter（5万円/年） | 1行7社・小ロゴ。ロゴなし・社名の文字だけでも載せられる（資料の「テキスト / 小ロゴ」） |
 
 スマホでは founding・official・activation が1行2社、team・supporter が3社になる（タブレットの supporter は4社）。
 区分の見出しは「赤い縦線＋英語名＋日本語名」。金額はサイトに出さない（料金は商談で見せる方針・CLAUDE.md の決定事項7）。
@@ -83,7 +83,7 @@
 
 ### 現在の掲載企業
 
-FreeZia Sports・フォーアシスト・OKIGAI・Authense司法書士法人・NBCA・BASE FOOD の6社は、
+FreeZia Sports・フォーアシスト・OKIGAI・Authense司法書士法人・NBCA・BASE FOOD・まちのプロデューサーズ（2026-12-02追加）の7社は、
 **すべて Business Supporter**（2026-11-27 池田さん確認）。`content/partners.json` で `supporter` にしてある。
 
 ### Founding Partner が決まったら

@@ -2029,7 +2029,7 @@ a.pt-card-logo:focus-visible { outline: 2px solid var(--red); outline-offset: 8p
 .pt-grid--official   { --cols: 3; --logo-h: 128px; }
 .pt-grid--activation { --cols: 4; --logo-h: 104px; }
 .pt-grid--team       { --cols: 5; --logo-h: 84px; }
-.pt-grid--supporter  { --cols: 6; --logo-h: 64px; }
+.pt-grid--supporter  { --cols: 7; --logo-h: 64px; }
 
 /* タブレット */
 @media (max-width: 1100px) {

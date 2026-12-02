@@ -43,6 +43,12 @@
       "tier": "supporter",
       "logo": "/assets/partner-basefood.png",
       "url": "https://shop.basefood.co.jp/"
+    },
+    {
+      "name": "株式会社まちのプロデューサーズ",
+      "tier": "supporter",
+      "logo": "/assets/partner-machipro.png",
+      "url": "https://machi-pro.tokyo/"
     }
   ]
 }

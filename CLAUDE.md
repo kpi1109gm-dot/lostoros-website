@@ -182,6 +182,8 @@ assets/
                               元データは協会提供のJPG（889×341）。SVGやAI形式を受け取れたら差し替えるとなお良い
   partner-basefood.png        パートナー企業ロゴ（BASE FOOD・2026-11-06掲載）。BASE UP SPORTS PROJECT事務局から受領。
                               透過PNG 2000×720 を 1000×360 に縮小（色・形は変更なし）
+  partner-machipro.png        パートナー企業ロゴ（株式会社まちのプロデューサーズ「まちプロ」・2026-12-02掲載・Business Supporter）。
+                              透過PNG 1684×1915 の余白を切り詰め 600×688 に縮小（色・形は変更なし）
   news/                       NEWS記事の写真・PDF
 
 server/index.js               Express。POST /api/contact と GET /healthz
@@ -232,7 +234,17 @@ docs/
   実行し忘れても壊れはせず、その文章が普通の折り返しになるだけ。`<wbr>` は画面にも検索にも影響しない
 - 下層ページの見出しは最初の1つが `<h1>`（各ページh1は1つだけ）。画像・CSS・JSのパスは `/` から始まる絶対パス
 
-### 最新変更：スクロールのカクつき改善・Instagramへのリンク（Claude Code・2026-11-27）
+### 最新変更：Business Supporter に「まちのプロデューサーズ（まちプロ）」を追加（Claude Code・2026-12-02）
+
+依頼者の指示で、株式会社まちのプロデューサーズ（https://machi-pro.tokyo/）のロゴを OUR PARTNERS に追加（7社目・Business Supporter・50,000円プラン）。
+詳細は [変更記録](docs/changes/2026-12-02-supporter-machipro.md)。
+
+- ロゴ `assets/partner-machipro.png`（受領した透過PNG 1684×1915 の外周の透明余白を切り詰め、600×688 に縮小。色・形は変更なし）
+- 7社が1行に収まるよう、Business Supporter の PC の並びを **1行6社 → 1行7社** に変更（ロゴの高さ64pxは同じ）。
+  タブレットは4社＋3社、スマホは3社×2段＋1社
+- CSSの版は `?v=20261202`
+
+### 以前の変更：スクロールのカクつき改善・Instagramへのリンク（Claude Code・2026-11-27）
 
 池田さんの「じゃっかんスクロールがカクつく」「インスタに飛べるようにもして」を受けて実施。
 詳細は [変更記録](docs/changes/2026-11-27-scroll-and-instagram.md)。
@@ -408,8 +420,8 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - **Business Supporter の案内に「商談不要」「商談なし」の表現は使わない**（2026-10-23 池田さん指示）。
   言い換えは「オンラインでお申し込みいただけます」。シェア画像の文言も同じ
 - OUR PARTNERS のロゴは **FreeZia Sports・株式会社フォーアシスト・OKIGAI・Authense司法書士法人・
-  一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD** の6社で、**全社 Business Supporter**
-  （2026-11-27 池田さん確認）。「BUSINESS SUPPORTER」の段に、PCは1行6社・タブレットは4社・スマホは3社で並ぶ。
+  一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD・株式会社まちのプロデューサーズ** の7社で、**全社 Business Supporter**
+  （2026-11-27 池田さん確認。まちのプロデューサーズは 2026-12-02 追加）。「BUSINESS SUPPORTER」の段に、PCは1行7社・タブレットは4社・スマホは3社で並ぶ。
   **2026-11-27から、ロゴは `content/partners.json` に書いて `node tools/build.cjs` を実行する**（3ページが自動でそろう）。
   区分ごとの1行の社数とロゴの高さは `css/style.css` の「パートナーの区分」（`.pt-grid--区分名`）で決めている。
   以前の区分なしの並べ方（`.pt-logos`）は廃止した
