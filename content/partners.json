@@ -9,6 +9,12 @@
   ],
   "partners": [
     {
+      "name": "株式会社エール",
+      "tier": "activation",
+      "logo": "/assets/partner-yell.png",
+      "url": "https://www.kkyell.co.jp/"
+    },
+    {
       "name": "FreeZia Sports",
       "tier": "supporter",
       "logo": "/assets/partner-freezia.png",
