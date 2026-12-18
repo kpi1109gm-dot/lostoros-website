@@ -182,6 +182,9 @@ assets/
                               元データは協会提供のJPG（889×341）。SVGやAI形式を受け取れたら差し替えるとなお良い
   partner-basefood.png        パートナー企業ロゴ（BASE FOOD・2026-11-06掲載）。BASE UP SPORTS PROJECT事務局から受領。
                               透過PNG 2000×720 を 1000×360 に縮小（色・形は変更なし）
+  partner-yell.png            パートナー企業ロゴ（株式会社エール・2026-12-14掲載・Activation Partner）。YELL_logo.ai から書き出した透過PNG 800×490
+  partner-rise.png            パートナー企業ロゴ（ライズ東京株式会社「RISE ライズマットレス」・2026-12-18掲載・Team Partner）。
+                              カラー版JPG 2000×942 の余白を切り詰め 800×392 のPNGに縮小（色・形は変更なし）
   partner-machipro.png        パートナー企業ロゴ（株式会社まちのプロデューサーズ「まちプロ」・2026-12-02掲載・Business Supporter）。
                               透過PNG 1684×1915 の余白を切り詰め 600×688 に縮小（色・形は変更なし）
   news/                       NEWS記事の写真・PDF
@@ -234,7 +237,23 @@ docs/
   実行し忘れても壊れはせず、その文章が普通の折り返しになるだけ。`<wbr>` は画面にも検索にも影響しない
 - 下層ページの見出しは最初の1つが `<h1>`（各ページh1は1つだけ）。画像・CSS・JSのパスは `/` から始まる絶対パス
 
-### 最新変更：Business Supporter に「まちのプロデューサーズ（まちプロ）」を追加（Claude Code・2026-12-02）
+### 最新変更：Team Partner に「ライズ東京株式会社（ライズマットレス）」を追加（Claude Code・2026-12-18）
+
+依頼者の指示で、ライズ東京株式会社（RISE／ライズマットレス・https://www.risetokyo.jp/）のロゴを **Team Partner（30万円プラン）** として掲載。
+Team Partner の区分が初めて表示された（OUR PARTNERS は Activation → Team → Business Supporter の3段）。
+詳細は [変更記録](docs/changes/2026-12-18-team-partner-rise.md)。
+
+- ロゴ `assets/partner-rise.png`：受領したカラー版JPG（2000×942・紺＋赤）の地の白を純白にそろえ、外周の余白を切り詰めて 800×392 のPNGに縮小（色・形は変更なし）。
+  黒＋赤の透過版（WebP）も受領したが、カラー版を採用
+- 社名（画像の代替テキスト）は先方サイトの会社概要の表記「ライズ東京株式会社」
+- CSSは変更なし
+
+### 以前の変更：Activation Partner に株式会社エールを掲載（2026-12-14）
+
+git の記録より：株式会社エール（https://www.kkyell.co.jp/）を **Activation Partner** として掲載し、ロゴを提供データ（YELL_logo.ai）から書き出した透過PNG（`assets/partner-yell.png`・800×490）に差し替え。
+あわせて NEWS にパートナーシップ契約締結のプレスリリースを掲載
+
+### 以前の変更：Business Supporter に「まちのプロデューサーズ（まちプロ）」を追加（Claude Code・2026-12-02）
 
 依頼者の指示で、株式会社まちのプロデューサーズ（https://machi-pro.tokyo/）のロゴを OUR PARTNERS に追加（7社目・Business Supporter・50,000円プラン）。
 詳細は [変更記録](docs/changes/2026-12-02-supporter-machipro.md)。
@@ -419,7 +438,9 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
 - **個別プランは商談導線、Business Supporterは `#supporter` で条件確認後にSquare決済へ進む**
 - **Business Supporter の案内に「商談不要」「商談なし」の表現は使わない**（2026-10-23 池田さん指示）。
   言い換えは「オンラインでお申し込みいただけます」。シェア画像の文言も同じ
-- OUR PARTNERS のロゴは **FreeZia Sports・株式会社フォーアシスト・OKIGAI・Authense司法書士法人・
+- **上位区分（2026-12-18時点）**：Activation Partner = 株式会社エール ／ Team Partner = ライズ東京株式会社（ライズマットレス）。
+  エール → https://www.kkyell.co.jp/ ／ ライズ東京 → https://www.risetokyo.jp/
+- Business Supporter のロゴは **FreeZia Sports・株式会社フォーアシスト・OKIGAI・Authense司法書士法人・
   一般社団法人 日本ビジネスコンディショニング協会（NBCA）・BASE FOOD・株式会社まちのプロデューサーズ** の7社で、**全社 Business Supporter**
   （2026-11-27 池田さん確認。まちのプロデューサーズは 2026-12-02 追加）。「BUSINESS SUPPORTER」の段に、PCは1行7社・タブレットは4社・スマホは3社で並ぶ。
   **2026-11-27から、ロゴは `content/partners.json` に書いて `node tools/build.cjs` を実行する**（3ページが自動でそろう）。

@@ -86,6 +86,8 @@
 FreeZia Sports・フォーアシスト・OKIGAI・Authense司法書士法人・NBCA・BASE FOOD・まちのプロデューサーズ（2026-12-02追加）の7社は、
 **すべて Business Supporter**（2026-11-27 池田さん確認）。`content/partners.json` で `supporter` にしてある。
 
+上位区分は、株式会社エール（Activation Partner・2026-12-14）と ライズ東京株式会社（Team Partner・2026-12-18）。
+
 ### Founding Partner が決まったら
 
 - 「FOUNDING PARTNER 募集中」の黒い帯（トップ・`/partner/`・`/supporter/` の `.pt-founding`）は手書きのまま。
