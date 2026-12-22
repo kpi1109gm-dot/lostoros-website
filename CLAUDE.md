@@ -237,7 +237,13 @@ docs/
   実行し忘れても壊れはせず、その文章が普通の折り返しになるだけ。`<wbr>` は画面にも検索にも影響しない
 - 下層ページの見出しは最初の1つが `<h1>`（各ページh1は1つだけ）。画像・CSS・JSのパスは `/` から始まる絶対パス
 
-### 最新変更：Team Partner に「ライズ東京株式会社（ライズマットレス）」を追加（Claude Code・2026-12-18）
+### 最新変更：NEWS にライズ東京株式会社との契約締結のプレスリリースを掲載（Claude Code・2026-12-22）
+
+依頼者から受け取った原稿をそのまま `content/news/20261222-rise-partnership.md` に入れて公開（`/news/20261222-rise-partnership/`）。
+**写真はまだない**（髙須さんがGoogleドライブに上げたとのことだが、共有フォルダを作業側から開けなかった）。
+写真が届いたら `assets/news/20261222-rise-partnership.jpg`（横長・500KB以下）に置き、原稿の先頭に `image:` と `image_alt:` を足して `node tools/build.cjs`
+
+### 以前の変更：Team Partner に「ライズ東京株式会社（ライズマットレス）」を追加（Claude Code・2026-12-18）
 
 依頼者の指示で、ライズ東京株式会社（RISE／ライズマットレス・https://www.risetokyo.jp/）のロゴを **Team Partner（30万円プラン）** として掲載。
 Team Partner の区分が初めて表示された（OUR PARTNERS は Activation → Team → Business Supporter の3段）。
