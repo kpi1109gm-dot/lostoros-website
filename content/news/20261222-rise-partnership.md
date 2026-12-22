@@ -2,6 +2,7 @@
 title: ライズ東京株式会社とのTeam Partner契約締結のお知らせ
 date: 2026-12-22
 category: プレスリリース
+draft: true
 ---
 LosToros Track Teamを運営する合同会社ロストロスは、ライズ東京株式会社（本社：東京都、以下「RISE」）とTeam Partner契約を締結いたしましたので、お知らせいたします。
 
