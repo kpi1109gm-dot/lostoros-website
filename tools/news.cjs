@@ -339,6 +339,9 @@ function reindent(block, n) {
   }).join('\n');
 }
 
+// 画面に出す見出し。「Team Partner」のような英単語の並びを途中で改行させない
+const titleHtml = (t) => esc(t).replace(/([A-Za-z]) (?=[A-Za-z])/g, '$1&nbsp;');
+
 function head({ title, ogTitle = title, description, url, ogType, image, imageInfo, extra = '', jsonld, s }) {
   const ogImage = image ? SITE + image : `${SITE}/assets/ogp.jpg`;
   const size = image ? imageInfo : { width: 1200, height: 630 };
@@ -422,7 +425,7 @@ function item(p, cls = 'news-item') {
   <a href="${p.url}">
     <time class="news-date" datetime="${p.date}">${dot(p.date)}</time>
     ${catTag(p.category)}
-    <span class="news-item-title">${esc(p.title)}</span>
+    <span class="news-item-title">${titleHtml(p.title)}</span>
     <span class="news-item-go" aria-hidden="true">→</span>
   </a>
 </li>`;
@@ -483,9 +486,9 @@ function articlePage(p, prev, next, s) {
         </aside>` : '';
   const pager = `
         <nav class="news-pager" aria-label="ほかの記事">
-          ${prev ? `<a class="news-pager-link news-pager-link--prev" href="${prev.url}" rel="prev"><span>← 前の記事</span><span class="news-pager-title">${esc(prev.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
+          ${prev ? `<a class="news-pager-link news-pager-link--prev" href="${prev.url}" rel="prev"><span>← 前の記事</span><span class="news-pager-title">${titleHtml(prev.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
           <a class="news-pager-list" href="/news/">ニュース一覧へ</a>
-          ${next ? `<a class="news-pager-link news-pager-link--next" href="${next.url}" rel="next"><span>次の記事 →</span><span class="news-pager-title">${esc(next.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
+          ${next ? `<a class="news-pager-link news-pager-link--next" href="${next.url}" rel="next"><span>次の記事 →</span><span class="news-pager-title">${titleHtml(next.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
         </nav>`;
 
   return `${head({
@@ -508,7 +511,7 @@ function articlePage(p, prev, next, s) {
           <time class="news-date" datetime="${p.date}">${dot(p.date)}</time>
           ${catTag(p.category)}${p.updated ? `\n          <span class="news-updated">更新 ${dot(p.updated)}</span>` : ''}
         </div>
-        <h1 class="news-title">${esc(p.title)}</h1>${figure}
+        <h1 class="news-title">${titleHtml(p.title)}</h1>${figure}
 
         <div class="news-body">
 ${indent(p.html, 10)}
