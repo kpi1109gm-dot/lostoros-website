@@ -55,8 +55,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261202b">
+  <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=20261225">
 </head>
 <body>
 
@@ -66,13 +66,13 @@
       <img src="/assets/logo-lockup.png" alt="LosToros" class="header-logo" width="900" height="148">
     </a>
     <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
-      <a href="/about/">ABOUT</a>
+      <a href="/about/">私たちに<wbr>ついて</a>
       <a href="/supporter/" class="nav-supporter">年額5万円で<wbr>参画</a>
-      <a href="/business/">BUSINESS</a>
-      <a href="/members/">MEMBERS</a>
-      <a href="/partner/">PARTNER</a>
-      <a href="/news/">NEWS</a>
-      <a href="/contact/" class="nav-contact" aria-current="page">CONTACT</a>
+      <a href="/business/">事業内容</a>
+      <a href="/members/">メンバー</a>
+      <a href="/partner/">パートナー</a>
+      <a href="/news/">ニュース</a>
+      <a href="/contact/" class="nav-contact" aria-current="page">お問い<wbr>合わせ</a>
       <a href="https://www.instagram.com/lostoros_trackteam/" class="nav-sns" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span class="nav-sns-label">Instagram</span></a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="メニュー" aria-expanded="false">
@@ -86,40 +86,40 @@
     <section class="section section--ink form-section" id="contact-form">
       <div class="form-wrap">
         <h1 class="form-title" data-reveal>お問い<wbr>合わせ</h1>
-        <p class="form-lead mono" data-reveal>必要事項を<wbr>ご記入のうえ送信してください。<wbr>担当より<wbr>折り返しご連絡いたします。</p>
-        <p class="form-sub mono keep-case" data-reveal>パートナーシップ / イベント・出演依頼 / 取材 — <a href="mailto:chida@lostoros.net">chida@lostoros.net</a></p>
+        <p class="form-lead" data-reveal>必要事項を<wbr>ご記入のうえ送信してください。<wbr>担当より<wbr>折り返しご連絡いたします。</p>
+        <p class="form-sub" data-reveal>パートナーシップ / イベント・出演依頼 / 取材 — <a href="mailto:chida@lostoros.net">chida@lostoros.net</a></p>
 
         <form class="cform" id="contactForm" novalidate data-reveal>
           <div class="cfield">
-            <label class="mono" for="cf-name">お名前 <span class="req">必須</span></label>
+            <label for="cf-name">お名前 <span class="req">必須</span></label>
             <input id="cf-name" name="name" type="text" autocomplete="name" required>
           </div>
 
           <div class="cfield">
-            <label class="mono" for="cf-company">会社・団体名</label>
+            <label for="cf-company">会社・団体名</label>
             <input id="cf-company" name="company" type="text" autocomplete="organization">
           </div>
 
           <div class="cfield">
-            <label class="mono" for="cf-email">メールアドレス <span class="req">必須</span></label>
+            <label for="cf-email">メールアドレス <span class="req">必須</span></label>
             <input id="cf-email" name="email" type="email" autocomplete="email" required>
           </div>
 
           <div class="cfield">
-            <label class="mono" for="cf-type">お問い<wbr>合わせ種別</label>
+            <label for="cf-type">お問い<wbr>合わせ種別</label>
             <select id="cf-type" name="type">
-              <option>PARTNERSHIP / 企業とのパートナーシップ</option>
+              <option value="PARTNERSHIP / 企業とのパートナーシップ">企業とのパートナーシップ</option>
               <option>イベント・スポーツ事業</option>
               <option>コンテンツ制作</option>
               <option>取材・メディア</option>
-              <option>TRACK TEAM / 競技・チームについて</option>
+              <option value="TRACK TEAM / 競技・チームについて">競技・チームについて</option>
               <option>健康経営について</option>
               <option>その他</option>
             </select>
           </div>
 
           <div class="cfield cfield--full">
-            <label class="mono" for="cf-message">お問い<wbr>合わせ内容 <span class="req">必須</span></label>
+            <label for="cf-message">お問い<wbr>合わせ内容 <span class="req">必須</span></label>
             <textarea id="cf-message" name="message" rows="7" required></textarea>
           </div>
 
@@ -131,7 +131,7 @@
 
           <div class="cform-foot">
             <button class="btn-red" type="submit">送信する</button>
-            <p class="cform-status mono" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="cform-status" id="formStatus" role="status" aria-live="polite"></p>
           </div>
 
           <p class="cform-privacy">ご入力いただいた<wbr>情報は、<a href="/privacy/">プライバシーポリシー</a>に<wbr>基づいて<wbr>取り扱います。</p>
@@ -146,9 +146,9 @@
     <p class="footer-word" aria-hidden="true" data-reveal>
       <img src="/assets/logo-lockup.png" alt="" width="900" height="148">
     </p>
-    <div class="footer-bottom mono keep-case">
+    <div class="footer-bottom">
       <span>&copy; 2026 合同会社LosToros</span>
-      <span class="footer-links"><a href="/about/">ABOUT</a><a href="/business/">BUSINESS</a><a href="/members/">MEMBERS</a><a href="/partner/">PARTNER</a><a href="/news/">NEWS</a><a href="/supporter/">Business Supporter</a><a href="/contact/">お問い<wbr>合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="https://www.instagram.com/lostoros_trackteam/" target="_blank" rel="noopener">Instagram</a></span>
+      <span class="footer-links"><a href="/about/">私たちに<wbr>ついて</a><a href="/business/">事業内容</a><a href="/members/">メンバー</a><a href="/partner/">パートナー</a><a href="/news/">ニュース</a><a href="/supporter/">Business Supporter</a><a href="/contact/">お問い<wbr>合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="https://www.instagram.com/lostoros_trackteam/" target="_blank" rel="noopener">Instagram</a></span>
       <span>LosToros Track Team</span>
     </div>
   </footer>

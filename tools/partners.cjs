@@ -16,11 +16,11 @@
 const { esc, imageSize, replaceBlock, read, write } = require('./lib.cjs');
 
 const TIERS = [
-  { key: 'founding', en: 'FOUNDING PARTNER', jp: 'ファウンディングパートナー' },
-  { key: 'official', en: 'OFFICIAL PARTNER', jp: 'オフィシャルパートナー' },
-  { key: 'activation', en: 'ACTIVATION PARTNER', jp: 'アクティベーションパートナー' },
-  { key: 'team', en: 'TEAM PARTNER', jp: 'チームパートナー' },
-  { key: 'supporter', en: 'BUSINESS SUPPORTER', jp: 'ビジネスサポーター' },
+  { key: 'founding', name: 'Founding Partner' },
+  { key: 'official', name: 'Official Partner' },
+  { key: 'activation', name: 'Activation Partner' },
+  { key: 'team', name: 'Team Partner' },
+  { key: 'supporter', name: 'Business Supporter' },
 ];
 const WITH_DESCRIPTION = ['founding', 'official'];
 
@@ -63,12 +63,11 @@ function renderTiered(groups, { reveal, full }) {
   const out = [
     NOTE,
     `<div class="pt-partners pt-partners--tiered"${reveal ? ' data-reveal' : ''}>`,
-    '  <p class="pt-h mono">OUR PARTNERS</p>',
     `  ${SPONSORED_NOTE}`,
   ];
   for (const { tier, items } of groups) {
     out.push(`  <div class="pt-tier pt-tier--${tier.key}">`);
-    out.push(`    <h3 class="pt-tier-h"><span class="pt-tier-en">${tier.en}</span><span class="pt-tier-jp">${tier.jp}</span></h3>`);
+    out.push(`    <h3 class="pt-tier-h">${tier.name}</h3>`);
     const withLogo = items.filter(p => p.logo);
     const nameOnly = items.filter(p => !p.logo);
     if (withLogo.length) {

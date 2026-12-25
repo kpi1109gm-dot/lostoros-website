@@ -380,13 +380,12 @@ function pageEnd(s) {
   return `    <!-- ======= ページ末尾：お問い合わせへの案内とほかのページ（下層ページ共通） ======= -->
     <section class="section section--ink page-end" aria-labelledby="page-end-title">
       <div class="page-end-contact" data-reveal>
-        <p class="pt-h mono">CONTACT</p>
-        <h2 class="page-end-title" id="page-end-title">REACH OUT</h2>
+        <h2 class="page-end-title" id="page-end-title">お問い合わせ</h2>
         <p class="page-end-note">パートナーシップ / イベント・出演依頼 / 取材 — お気軽にご連絡ください。</p>
         <a class="btn-red" href="/contact/#contact-form">お問い合わせはこちら <span aria-hidden="true">→</span></a>
       </div>
 
-      <p class="pt-h mono page-end-more" data-reveal>MORE ABOUT LOSTOROS</p>
+      <p class="page-end-more" data-reveal>ほかのページ</p>
       <nav class="explore explore--compact" aria-label="ほかのページ">
 ${s.cards.map(c => reindent(c, 8)).join('\n')}
       </nav>
@@ -474,7 +473,6 @@ function articlePage(p, prev, next, s) {
     : '';
   const press = p.category.key === 'press' ? `
         <aside class="news-press" aria-label="本件に関するお問い合わせ">
-          <p class="news-press-en mono">PRESS CONTACT</p>
           <p class="news-press-title">本件に関するお問い合わせ</p>
           <p>合同会社LosToros（ロストロス）<br>
           メール：<a href="mailto:chida@lostoros.net">chida@lostoros.net</a><br>
@@ -482,9 +480,9 @@ function articlePage(p, prev, next, s) {
         </aside>` : '';
   const pager = `
         <nav class="news-pager" aria-label="ほかの記事">
-          ${prev ? `<a class="news-pager-link news-pager-link--prev" href="${prev.url}" rel="prev"><span class="mono">← 前の記事</span><span class="news-pager-title">${esc(prev.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
-          <a class="news-pager-list mono" href="/news/">NEWS一覧へ</a>
-          ${next ? `<a class="news-pager-link news-pager-link--next" href="${next.url}" rel="next"><span class="mono">次の記事 →</span><span class="news-pager-title">${esc(next.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
+          ${prev ? `<a class="news-pager-link news-pager-link--prev" href="${prev.url}" rel="prev"><span>← 前の記事</span><span class="news-pager-title">${esc(prev.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
+          <a class="news-pager-list" href="/news/">ニュース一覧へ</a>
+          ${next ? `<a class="news-pager-link news-pager-link--next" href="${next.url}" rel="next"><span>次の記事 →</span><span class="news-pager-title">${esc(next.title)}</span></a>` : '<span class="news-pager-link" aria-hidden="true"></span>'}
         </nav>`;
 
   return `${head({
@@ -502,14 +500,10 @@ function articlePage(p, prev, next, s) {
   <main id="top">
 
     <article class="section section--paper news-article">
-      <div class="section-head mono">
-        <span><a href="/news/">NEWS</a></span><span class="rule"></span><span>${p.category.jp}</span>
-      </div>
-
       <div class="news-article-wrap">
         <div class="news-meta">
           <time class="news-date" datetime="${p.date}">${dot(p.date)}</time>
-          ${catTag(p.category)}${p.updated ? `\n          <span class="news-updated mono">UPDATED ${dot(p.updated)}</span>` : ''}
+          ${catTag(p.category)}${p.updated ? `\n          <span class="news-updated">更新 ${dot(p.updated)}</span>` : ''}
         </div>
         <h1 class="news-title">${esc(p.title)}</h1>${figure}
 
@@ -531,13 +525,13 @@ function listPage(posts, s) {
   const used = CATEGORIES.filter(c => posts.some(p => p.category.key === c.key));
   const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
   const filter = used.length > 1 ? `
-      <nav class="news-filter mono" aria-label="カテゴリで絞り込む">
+      <nav class="news-filter" aria-label="カテゴリで絞り込む">
         <a href="/news/" data-category="all" class="is-active" aria-current="true">すべて</a>
 ${used.map(c => `        <a href="/news/?category=${c.key}" data-category="${c.key}">${c.jp}</a>`).join('\n')}
       </nav>
 ` : '';
   const groups = years.map(y => `      <div class="news-year">
-        <h2 class="news-year-h">${y}</h2>
+        <h2 class="news-year-h">${y}年</h2>
         <ul class="news-list">
 ${posts.filter(p => p.date.startsWith(y)).map(p => indent(item(p), 10)).join('\n')}
         </ul>
@@ -575,18 +569,14 @@ ${posts.filter(p => p.date.startsWith(y)).map(p => indent(item(p), 10)).join('\n
   <main id="top">
 
     <section class="section section--paper news-index" id="news">
-      <div class="section-head mono" data-reveal>
-        <span>(001) NEWS</span><span class="rule"></span><span>お知らせ</span>
-      </div>
-
       <div class="news-intro" data-reveal>
-        <h1 class="section-title">NEWS</h1>
+        <h1 class="section-title">ニュース</h1>
         <p class="news-intro-copy">大会出場・活動報告、パートナー企業との取り組み、プレスリリース、メディア掲載情報をお知らせします。</p>
       </div>
 ${filter}
 ${groups || '      <p class="news-empty">現在、お知らせはありません。</p>'}
 
-      <p class="news-media-note">取材・メディア関係の方は、<a href="${CONTACT_PRESS}" data-inquiry="取材・メディア">お問い合わせフォーム</a>よりご連絡ください。<a href="/news/feed.xml" class="news-rss mono">RSS</a></p>
+      <p class="news-media-note">取材・メディア関係の方は、<a href="${CONTACT_PRESS}" data-inquiry="取材・メディア">お問い合わせフォーム</a>よりご連絡ください。<a href="/news/feed.xml" class="news-rss">RSS</a></p>
     </section>
 
 ${pageEnd(s)}
@@ -601,13 +591,10 @@ function topBlock(posts) {
   if (!posts.length) return '<!-- 公開中の記事がないため、NEWS欄は表示しない -->';
   return `<!-- 自動生成（tools/build.cjs）：最新${TOP_COUNT}件。原稿は content/news/*.md -->
 <section class="section section--ink news-home" id="news">
-  <div class="section-head mono" data-reveal>
-    <span>(002) NEWS</span><span class="rule"></span><span>お知らせ</span>
-  </div>
   <div class="news-home-grid" data-reveal>
     <div class="news-home-head">
-      <h2 class="news-home-title">NEWS</h2>
-      <a class="news-home-all mono" href="/news/">VIEW ALL <span aria-hidden="true">→</span></a>
+      <h2 class="news-home-title">ニュース</h2>
+      <a class="news-home-all" href="/news/">一覧を見る <span aria-hidden="true">→</span></a>
     </div>
     <ul class="news-list news-list--home">
 ${posts.slice(0, TOP_COUNT).map(p => indent(item(p), 6)).join('\n')}
