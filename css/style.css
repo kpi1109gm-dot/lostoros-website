@@ -2148,3 +2148,29 @@ a.news-pager-link:hover .news-pager-title { text-decoration: underline; text-und
   .company-table > div { grid-template-columns: 84px minmax(0, 1fr); }
   .supporter-section .sp-price strong { font-size: 36px; }
 }
+
+/* トップの流れる赤い帯：理念のスローガン（2026-12-25 池田さん指示で日本語にして継続） */
+.marquee { position: relative; background: var(--red); color: #fff; overflow: hidden; padding: 14px 0; }
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-track > div { display: flex; flex: none; }
+.marquee-track span {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: clamp(17px, 2vw, 26px);
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+/* 言葉の区切り：斜めの線（トラックのスピード感） */
+.marquee-track span::after {
+  content: '';
+  width: 2px;
+  height: 1.1em;
+  margin: 0 clamp(24px, 3vw, 44px);
+  background: currentColor;
+  transform: rotate(16deg);
+}
+.marquee-track wbr { display: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
