@@ -311,7 +311,10 @@ function shared() {
   const card = href => {
     const m = top.match(new RegExp(`<a class="explore-card" href="${href}"[\\s\\S]*?<\\/a>`));
     if (!m) throw new Error(`index.html の EXPLORE に ${href} のカードがありません`);
-    return m[0].replace(/<wbr>/g, '');
+    // 末尾のカードは見出しと矢印だけ（説明文は出さない）
+    return m[0].replace(/<wbr>/g, '')
+      .replace(/\n *<span class="explore-text">[^\n]*/, '')
+      .replace(/<span class="explore-go">.*/, '<span class="explore-go" aria-hidden="true"><span>→</span></span>');
   };
   const cards = ['/about/', '/members/', '/partner/'].map(card);
   return { header, footer, sticky, css, fonts, scripts, cards };
@@ -381,8 +384,8 @@ function pageEnd(s) {
     <section class="section section--ink page-end" aria-labelledby="page-end-title">
       <div class="page-end-contact" data-reveal>
         <h2 class="page-end-title" id="page-end-title">お問い合わせ</h2>
-        <p class="page-end-note">パートナーシップ / イベント・出演依頼 / 取材 — お気軽にご連絡ください。</p>
-        <a class="btn-red" href="/contact/#contact-form">お問い合わせはこちら <span aria-hidden="true">→</span></a>
+        <p class="page-end-note">パートナーシップ・イベント・取材のご相談を受け付けています。</p>
+        <a class="btn-red" href="/contact/#contact-form">問い合わせる <span aria-hidden="true">→</span></a>
       </div>
 
       <p class="page-end-more" data-reveal>ほかのページ</p>

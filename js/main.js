@@ -231,23 +231,6 @@
     });
   });
 
-  // ---- BUSINESSの提供内容：PCでは常に開き、スマホでは折りたたむ ----
-  // JSが動かない環境では閉じた状態＋開閉ボタンが残るので、内容は必ず読める
-  var bizMore = document.querySelectorAll('.biz-more');
-  var wideBiz = window.matchMedia('(min-width: 861px)');
-
-  function syncBizMore() {
-    bizMore.forEach(function (d) {
-      d.classList.toggle('is-static', wideBiz.matches);
-      d.open = wideBiz.matches;
-    });
-  }
-
-  if (bizMore.length) {
-    syncBizMore();
-    wideBiz.addEventListener('change', syncBizMore);
-  }
-
   // ---- mobile nav ----
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('siteNav');
