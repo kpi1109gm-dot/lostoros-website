@@ -60,7 +60,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px var(--pad-x);
+  padding: 14px var(--pad-x);
   color: #fff;
   transition: transform .4s ease;
 }
@@ -68,14 +68,10 @@ a { color: inherit; }
 /* 下スクロールで隠れ、上スクロールで現れる */
 .site-header.is-hidden { transform: translateY(-110%); }
 
-/* 背景色に応じて反転させる（白ロゴが白背景でも読める）。
-   固定ヘッダーは z-index により独立した重なり層になるため、ロゴやナビ単体に
-   指定しても層の内側（透明）としか合成されず、白背景の上で白いまま消えていた。
-   ヘッダー全体に指定してページ本体と合成させる */
-.site-header { mix-blend-mode: difference; }
-
-/* スマホのメニューを開いている間は反転させない（黒い全画面メニューが白く反転するため） */
-.site-header.is-menu-open { mix-blend-mode: normal; }
+/* 常に黒い帯を敷く。以前は背景なし＋色の反転（mix-blend-mode）だったが、
+   スクロール中に本文と重なるとメニューが読めなかった（2026-12-25 池田さん指摘）。
+   ※ backdrop-filter は使わない（スマホの全画面メニューが帯の中に閉じ込められるため） */
+.site-header { background: var(--ink); border-bottom: 1px solid rgba(244, 242, 236, .16); }
 
 .header-brand {
   display: flex;
@@ -1309,7 +1305,7 @@ a { color: inherit; }
     gap: 30px;
   }
 
-  .site-nav.open { display: flex; mix-blend-mode: normal; }
+  .site-nav.open { display: flex; }
   .site-nav.open a { font-size: 18px; color: var(--paper); }
 
   .nav-toggle {
@@ -2212,3 +2208,6 @@ a.news-pager-link:hover .news-pager-title { text-decoration: underline; text-und
   .supporter-section .sp-price strong { font-size: 34px; }
   .sp-price-incl { display: block; margin-left: 0; }
 }
+
+/* 固定ヘッダーの黒い帯のぶん、下層ページの先頭に余白を足す */
+main > .section:first-child { padding-top: clamp(116px, 11vw, 152px); }

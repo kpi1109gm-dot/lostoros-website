@@ -586,17 +586,14 @@ HERO →「WHY PARTNER WITH LOSTOROS」(5項目) → 「PARTNERSHIP EXAMPLES」(
   大きなロゴ画像を入れると列が広がり枠外へはみ出す → `min-width: 0` が必要
 - **同じ詳細度なら後に書いた方が勝つ**。`.cfield input { width:100% }` が
   後方にあるため、チェックボックスは `input[type="checkbox"]` で詳細度を上げて打ち消している
-- **`mix-blend-mode` は固定ヘッダー本体に指定する**。`position:fixed` + `z-index` の要素は
-  独立した重なり層になるので、中のロゴやナビに指定しても背景のページとは合成されない。
-  公開当初から白セクション上でロゴが白く消えていた原因（2026-09-28に修正）。
-  メニューを開いている間は `.is-menu-open` で反転を止めている
+- **固定ヘッダーは黒い帯（`--ink`）＋白文字**（2026-12-25〜）。以前の `mix-blend-mode` による反転は、
+  本文と重なると読めないため廃止。`backdrop-filter` もスマホの全画面メニューが壊れるので使わない
 - **WebP用の `<picture>` は `display: contents`、中の `<source>` は `display: none`**。
   これをしないと、グリッドの中で `<source>` が1マスを占有し、写真が隣の列にずれる
 - **英語見出しの `<br class="pc">` の前には半角スペースを入れる**。スマホではbrが消えて
   「BRANDPARTNERSHIP」のように単語がつながる
 - **画面に固定した全面の層に `mix-blend-mode` を付けない／再生中の動画に CSS `filter` をかけない**。
   スクロールのたびに画面全体の描き直しが起きてカクつく（2026-11-27に粒子の層と動画の filter を外して解消）。
-  ヘッダーの `mix-blend-mode: difference` は計測で影響が小さかったため残している
 
 ### 3. Wixの DNS設定は「@」が使えない
 
