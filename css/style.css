@@ -2263,3 +2263,9 @@ main > .section:first-child { padding-top: clamp(116px, 11vw, 152px); }
   main .btn-red, main .btn-outline { display: block; width: 100%; text-align: center; }
 }
 @media (max-width: 359px) { .biz-flow { --gap: 18px; } .biz-flow li { padding: 6px 5px; } }
+/* メニューの項目が増えたぶん、狭いPC・タブレット幅ではロゴと間隔を少し詰める */
+@media (min-width: 861px) and (max-width: 940px) {
+  .site-header { padding-left: 24px; padding-right: 24px; }
+  .site-nav { gap: 10px; }
+  .header-logo { width: 122px; }
+}

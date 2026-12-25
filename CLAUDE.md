@@ -222,7 +222,7 @@ docs/
   「REACH OUT」＋赤い「お問い合わせはこちら →」（`/contact/#contact-form`）＋ほかの3ページへのカード
 - **ヘッダーのメニューとフッターのリンクは、8ページそれぞれのHTMLに書かれている**（共通部品の仕組みはない）。
   メニュー名やリンク先を変えるときは**8ファイルすべて**を直す。現在のページには `aria-current="page"` を付ける。
-  メニューは ABOUT / 年額5万円で参画 / BUSINESS / MEMBERS / PARTNER / **NEWS** / CONTACT / **Instagramのアイコン**
+  メニューは トップ / ABOUT / 年額5万円で参画 / BUSINESS / MEMBERS / PARTNER / **NEWS** / CONTACT / **Instagramのアイコン**
   （NEWSとInstagramは2026-11-27追加。Instagramは新しいタブで開く。PCはアイコンだけ、スマホのメニューは「Instagram」の文字つき）。
   フッターのリンクの最後にも Instagram がある。
   **NEWSのページ（一覧・記事）は `about/index.html` のヘッダー・フッターを写して作るので、8ページを直したあと `node tools/build.cjs` を実行する**
